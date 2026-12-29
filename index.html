@@ -3,520 +3,1735 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>امتحان اللغة التركية التفاعلي (A1) - AFYA 101</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>منصة امتحانات اللغة التركية التفاعلية (A1) - 6 نماذج كاملة</title>
+  <!-- Google Fonts: Cairo (Arabic) + Inter & Lora (Turkish Exam Paper) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#1e3a5f',
-            'navy-dark': '#152a45',
-            paper: '#f4f6f9'
-          },
-          fontFamily: {
-            arabic: ['Cairo', 'sans-serif'],
-            exam: ['Inter', 'sans-serif'],
-            serifExam: ['Lora', 'serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f4f6f9;
-      color: #1e293b;
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142945;
+      --navy-light: #e8eef5;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --crimson: #b91c1c;
+      --crimson-bg: #fef2f2;
+      --crimson-border: #fecaca;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
     }
-    .exam-sheet {
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* ================= TOP CONTROL BAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fde68a;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .timer-box.timer-warn {
+      background: #b45309;
+      border-color: #fde68a;
+    }
+
+    .timer-box.timer-danger {
+      background: #b91c1c;
+      border-color: #fecaca;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      min-width: 48px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      color: var(--navy);
+      border: none;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .ctrl-btn.outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .ctrl-btn.outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Tabs Row */
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 900px) {
+      .tabs-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tabs-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .model-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .model-tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .model-tab.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .model-tab .tab-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .model-tab .tab-sub {
+      font-size: 0.65rem;
+      opacity: 0.82;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tab-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-top: 2px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .model-tab.active .tab-badge {
+      background: var(--navy-light);
+      color: var(--navy);
+    }
+
+    .tab-badge.graded {
+      background: #0f766e !important;
+      color: #fff !important;
+    }
+
+    .tab-badge.inprog {
+      background: #b45309 !important;
+      color: #fff !important;
+    }
+
+    /* Turkish Special Character Keyboard Helper Bar */
+    .tr-bar {
+      background: #eef2f6;
+      border-top: 1px solid #cbd5e1;
+      color: var(--navy);
+    }
+
+    .tr-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .tr-keys {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      direction: ltr;
+      flex-shrink: 0;
+    }
+
+    .tr-key {
+      min-width: 31px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .tr-key:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .tr-sep {
+      width: 1px;
+      height: 20px;
+      background: #cbd5e1;
+      margin: 0 2px;
+    }
+
+    .tr-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--navy);
+    }
+
+    @media (max-width: 720px) {
+      .tr-hint {
+        display: none;
+      }
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 960px;
+      margin: 22px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Toast notification */
+    .toast {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid var(--navy-light);
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .toast.success {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    .toast.warning {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* Cheat-Sheet Drawer */
+    .cheat-sheet {
+      display: none;
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .cheat-sheet.open {
+      display: block;
+    }
+
+    .cheat-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cheat-table-wrap {
+      overflow-x: auto;
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .cheat-table th,
+    .cheat-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+    }
+
+    .cheat-table th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ================= OFFICIAL EXAM PAPER (LTR) ================= */
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px -10px rgba(30, 58, 95, 0.14);
+      padding: 36px 40px;
       direction: ltr;
       text-align: left;
       font-family: 'Inter', sans-serif;
-      background: #ffffff;
-      box-shadow: 0 10px 30px -10px rgba(30, 58, 95, 0.14);
     }
-    .exam-serif {
-      font-family: 'Lora', serif;
+
+    @media (max-width: 640px) {
+      .exam-card {
+        padding: 20px 16px;
+      }
     }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 32px;
+      margin-bottom: 24px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    @media (max-width: 600px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-field {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .student-field label {
+      min-width: 78px;
+      color: var(--navy);
+    }
+
+    .student-field input {
+      flex: 1;
+      border: none;
+      border-bottom: 1px dashed #64748b;
+      background: transparent;
+      padding: 3px 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .student-field input:focus {
+      outline: none;
+      border-bottom: 2px solid var(--navy);
+      background: #f8fafc;
+    }
+
+    /* University Header */
+    .uni-header {
+      border-top: 2.5px solid var(--navy);
+      border-bottom: 2.5px solid var(--navy);
+      background: #f8fafc;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 32px;
+      border-radius: 4px;
+    }
+
+    .uni-emblem {
+      width: 44px;
+      height: 36px;
+      margin: 0 auto 6px;
+      color: var(--navy);
+    }
+
+    .uni-header h2 {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    .uni-header .fac {
+      margin: 2px 0 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .uni-header .course {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .uni-header .exam-name {
+      margin: 3px 0 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .uni-header .meta {
+      margin: 5px 0 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 6px;
+      margin: 26px 0 18px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-pts {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .sub-head {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    /* Open Question Cards */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 28px;
+    }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+
+    .q-prompt {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .q-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--navy-light);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-textarea {
+      width: 100%;
+      min-height: 44px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: #0f172a;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .q-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .model-box {
+      display: none;
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      font-size: 0.84rem;
+      color: #134e4a;
+    }
+
+    .model-box.show {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .self-assess {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .self-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .self-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .self-btn.active-3 {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .self-btn.active-15 {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .self-btn.active-0 {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    /* Part 1B Cloze Paragraph */
     .rtl-note {
       direction: rtl;
       text-align: right;
       font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      padding: 9px 13px;
+      border-radius: 10px;
+      margin-bottom: 14px;
     }
-    .blank-input {
-      border-bottom: 2px dashed #64748b;
-      background-color: #f8fafc;
-      transition: all 0.2s ease;
+
+    .cloze-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 2.55;
+      color: #0f172a;
+    }
+
+    .blank-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .blank-num {
       font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      vertical-align: super;
     }
+
+    .blank-input {
+      width: 70px;
+      border: none;
+      border-bottom: 2px dotted #475569;
+      background: #fff;
+      padding: 1px 5px;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-radius: 4px 4px 0 0;
+      transition: all 0.15s;
+    }
+
     .blank-input:focus {
       outline: none;
-      border-bottom: 2px solid #1e3a5f;
-      background-color: #eff6ff;
+      border-bottom: 2px solid var(--navy);
+      background: #eff6ff;
     }
-    .blank-correct {
-      border-bottom: 2px solid #15803d !important;
-      background-color: #f0fdf4 !important;
-      color: #166534 !important;
+
+    .blank-input.correct {
+      border-bottom: 2px solid var(--teal);
+      background: var(--teal-bg);
+      color: var(--teal);
     }
-    .blank-wrong {
-      border-bottom: 2px solid #be123c !important;
-      background-color: #fff1f2 !important;
-      color: #9f1239 !important;
+
+    .blank-input.incorrect {
+      border-bottom: 2px solid var(--crimson);
+      background: var(--crimson-bg);
+      color: var(--crimson);
     }
+
+    .ans-pill {
+      display: inline-block;
+      margin: 0 3px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      line-height: 1.4;
+    }
+
+    /* Reading Passage */
+    .passage-card {
+      background: #fcfbf7;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--navy);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+    }
+
+    .passage-title {
+      margin: 0 0 10px;
+      text-align: center;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.08em;
+    }
+
+    .passage-text {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #1e293b;
+      text-indent: 24px;
+    }
+
+    /* True/False Rows */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .tf-row.correct {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    .tf-row.incorrect {
+      background: var(--crimson-bg);
+      border-color: var(--crimson-border);
+    }
+
+    .tf-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0f172a;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .tf-note {
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 7px;
+    }
+
+    .tf-btn {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tf-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tf-btn.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    /* Action Bar inside Exam */
+    .action-bar {
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+      transition: all 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-danger {
+      background: var(--crimson-bg);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    /* Inline Reset Confirm */
+    .reset-confirm {
+      display: none;
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson-border);
+      border-radius: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .reset-confirm.show {
+      display: flex;
+    }
+
+    /* Results Dashboard */
+    .results-card {
+      display: none;
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      margin-top: 26px;
+      background: #f8fafc;
+      border: 2px solid rgba(30, 58, 95, 0.2);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .results-card.show {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .score-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 24px;
+      text-align: center;
+      min-width: 170px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      direction: ltr;
+    }
+
+    .score-pct {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .bars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .bars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bar-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 12px;
+    }
+
+    .bar-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bar-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 2px 0 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* ================= ALL-MODELS SUMMARY PANEL ================= */
+    .summary-panel {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .summary-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .summary-table-wrap {
+      overflow-x: auto;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+    }
+
+    .summary-table th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-none {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .status-prog {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-done {
+      background: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* ================= PRINT STYLES ================= */
     @media print {
       .no-print {
         display: none !important;
       }
       body {
-        background: #ffffff !important;
+        background: #fff !important;
         padding: 0 !important;
       }
-      .exam-sheet {
-        box-shadow: none !important;
-        border: none !important;
-        margin: 0 !important;
-        padding: 0.5rem !important;
+      .container {
         max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
-      .print-break {
+      .exam-card {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 8mm 10mm !important;
+      }
+      .q-card, .cloze-box, .passage-card, .tf-row {
         page-break-inside: avoid;
       }
     }
-    /* Custom scrollbar for Turkish keyboard on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body>
 
-  <!-- Top Control Bar (Sticky, Hidden on Print) -->
-  <header class="no-print sticky top-0 z-40 bg-navy text-white shadow-md border-b border-navy-dark">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Title -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center font-bold text-sm border border-white/20">
-          A1
+  <!-- ==================== STICKY TOP BAR ==================== -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge">A1</div>
+          <div>
+            <h1>منصة امتحانات اللغة التركية التفاعلية (A1)</h1>
+            <p>نظام Yeditepe Üniversitesi • AFYA 101 • 6 نماذج كاملة (80 درجة لكل نموذج)</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-bold leading-tight">امتحان اللغة التركية التفاعلي (A1)</h1>
-          <p class="text-[11px] text-slate-200 hidden sm:block">محاكي امتحان AFYA 101 — جامعة Yeditepe (80 درجة)</p>
-        </div>
-      </div>
 
-      <!-- Exam Switcher Tabs -->
-      <div class="flex items-center bg-navy-dark/80 p-1 rounded-xl border border-white/10">
-        <button id="tab-exam1" onclick="switchExam(1)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-sm">
-          النموذج الأول
-        </button>
-        <button id="tab-exam2" onclick="switchExam(2)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white">
-          النموذج الثاني
-        </button>
-      </div>
+        <div class="topbar-controls">
+          <!-- Overall Progress Pill -->
+          <div class="pill" id="overallProgressPill">
+            <span>التقدم:</span>
+            <span id="overallProgressText">0/6</span>
+          </div>
 
-      <!-- Timer, Score Pill, Print -->
-      <div class="flex items-center flex-wrap gap-2">
-        <!-- Timer -->
-        <div id="timer-box" class="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-mono">
-          <span id="timer-display" class="font-bold tracking-wider">60:00</span>
-          <button id="timer-toggle-btn" onclick="toggleTimer()" title="تشغيل / إيقاف المؤقت" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[11px] font-arabic font-semibold transition">
-            تشغيل
+          <!-- Random Uncompleted Model Button -->
+          <button type="button" class="ctrl-btn outline" onclick="pickRandomModel()" title="اختيار نموذج غير محلول عشوائياً">
+            🎲 امتحان عشوائي
           </button>
-          <button onclick="resetTimer()" title="إعادة ضبط الوقت" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/25 text-[11px] font-arabic transition">
-            ↺
+
+          <!-- Cheat-Sheet Toggle -->
+          <button type="button" class="ctrl-btn outline" onclick="toggleCheatSheet()">
+            📘 ملخص اللواحق
+          </button>
+
+          <!-- 60-Min Timer -->
+          <div class="pill timer-box" id="timerBox">
+            <span class="timer-display" id="timerDisplay">60:00</span>
+            <button type="button" class="mini-btn" id="timerToggleBtn" onclick="toggleTimer()">تشغيل</button>
+            <button type="button" class="mini-btn" onclick="resetTimer()" title="إعادة ضبط">↺</button>
+          </div>
+
+          <!-- Print Button -->
+          <button type="button" class="ctrl-btn" onclick="window.print()">
+            🖨️ طباعة / PDF
           </button>
         </div>
-
-        <!-- Live Score Pill -->
-        <div id="live-score-pill" class="bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold">
-          الدرجة: <span id="header-score">--</span> / 80
-        </div>
-
-        <!-- Print Button -->
-        <button onclick="window.print()" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
-          <span>🖨️</span>
-          <span class="hidden sm:inline">طباعة الامتحان</span>
-        </button>
       </div>
+
+      <!-- 6 Model Selector Tabs -->
+      <nav class="tabs-row" id="modelTabs" aria-label="اختيار النموذج"></nav>
     </div>
 
-    <!-- Floating/Sticky Turkish Special Character Keyboard Helper -->
-    <div class="bg-slate-100 text-slate-800 border-t border-slate-200 px-3 sm:px-6 py-2">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <span class="text-xs font-semibold text-navy flex items-center gap-1.5">
-          <span>⌨️</span>
-          <span>اضغط على أي حرف تركي لإضافته مكان المؤشر:</span>
-        </span>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0" dir="ltr">
-          <button type="button" onmousedown="event.preventDefault(); insertChar('ç')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ç</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('ğ')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ğ</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('ı')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ı</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('İ')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">İ</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('ö')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ö</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('ş')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ş</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('ü')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ü</button>
-          <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('Ç')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ç</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('Ğ')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ğ</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('Ö')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ö</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('Ş')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ş</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('Ü')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ü</button>
-          <button type="button" onmousedown="event.preventDefault(); insertChar('’')" class="min-w-[34px] h-8 rounded-lg bg-amber-50 border border-amber-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">’</button>
+    <!-- Sticky Turkish Special Character Keyboard Helper -->
+    <div class="tr-bar">
+      <div class="tr-bar-inner">
+        <span class="tr-hint">⌨️ اضغط على أي حرف تركي لإضافته مكان المؤشر:</span>
+        <div class="tr-keys">
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('ç')">ç</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('ğ')">ğ</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('ı')">ı</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('İ')">İ</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('ö')">ö</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('ş')">ş</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('ü')">ü</button>
+          <span class="tr-sep"></span>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('Ç')">Ç</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('Ğ')">Ğ</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('Ö')">Ö</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('Ş')">Ş</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('Ü')">Ü</button>
+          <button type="button" class="tr-key" onmousedown="event.preventDefault(); insertTrChar('’')">’</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-4xl mx-auto px-3 sm:px-6 mt-6">
-    <!-- Toast / Inline notification -->
-    <div id="toast-banner" class="no-print hidden mb-4 rounded-xl px-4 py-3 text-sm font-semibold shadow-sm border transition-all"></div>
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+    <!-- Toast -->
+    <div id="toast" class="toast no-print"></div>
 
-    <!-- Official Exam Sheet Card -->
-    <article class="exam-sheet rounded-2xl border border-slate-200 p-5 sm:p-10">
+    <!-- Expandable A1 Suffix & Vowel Harmony Cheat-Sheet -->
+    <section id="cheatSheet" class="cheat-sheet no-print">
+      <div class="cheat-head">
+        <span>📘 ملخص قواعد التوافق الصوتي ولواحق مستوى A1</span>
+        <button type="button" class="mini-btn" onclick="toggleCheatSheet()">إغلاق ✕</button>
+      </div>
+      <div class="cheat-table-wrap">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>اللاحقة</th>
+              <th>الوظيفة / المعنى</th>
+              <th>القاعدة الصوتية</th>
+              <th>الأشكال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono"><strong>-A</strong></span></td>
+              <td>حرف الجر (إلى)</td>
+              <td>توافق ثنائي (<span class="mono">a,ı,o,u → a</span> | <span class="mono">e,i,ö,ü → e</span>) + حرف وقاية <span class="mono">y</span> بعد الصوتي</td>
+              <td><span class="mono">-a, -e, -ya, -ye</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono"><strong>-DA</strong></span></td>
+              <td>حرف الجر (في / عند)</td>
+              <td>توافق ثنائي + قاعدة Fıstıkçı Şahap (<span class="mono">f,s,t,k,ç,ş,h,p → t</span>)</td>
+              <td><span class="mono">-da, -de, -ta, -te</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono"><strong>-DAn</strong></span></td>
+              <td>حرف الجر (من)</td>
+              <td>نفس قاعدة <span class="mono">-DA</span> مع إضافة <span class="mono">n</span></td>
+              <td><span class="mono">-dan, -den, -tan, -ten</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono"><strong>-(y)I</strong></span></td>
+              <td>المفعول به المعرف</td>
+              <td>توافق رباعي (<span class="mono">a,ı→ı | e,i→i | o,u→u | ö,ü→ü</span>) + حرف وقاية <span class="mono">y</span></td>
+              <td><span class="mono">-ı, -i, -u, -ü, -yı, -yi, -yu, -yü</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono"><strong>İyelik</strong></span></td>
+              <td>لواحق الملكية</td>
+              <td><span class="mono">benim -(I)m</span> | <span class="mono">bizim -(I)mIz</span> | <span class="mono">onun/onların -(s)I</span> (وحرف الوقاية <span class="mono">s</span> بعد الصوتي، و<span class="mono">n</span> قبل حروف الجر)</td>
+              <td><span class="mono">-ım/-im/-um/-üm, -ımız/-imiz, -ı/-i/-u/-ü, -sı/-si</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <!-- Student Info Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs sm:text-sm font-semibold text-slate-700">
-        <div class="space-y-2.5">
-          <label class="flex items-center gap-2">
-            <span class="w-24 text-navy font-bold">AD-SOYAD:</span>
-            <input type="text" id="student-name" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Adınız Soyadınız" />
-          </label>
-          <label class="flex items-center gap-2">
-            <span class="w-24 text-navy font-bold">NO:</span>
-            <input type="text" id="student-no" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Öğrenci No" />
-          </label>
+    <!-- Official Exam Sheet (LTR) -->
+    <article class="exam-card">
+      <!-- Editable Top Row Fields -->
+      <div class="student-grid">
+        <div class="student-field">
+          <label for="stuName">AD-SOYAD:</label>
+          <input id="stuName" type="text" placeholder="Adınız Soyadınız" oninput="saveHeader()" />
         </div>
-        <div class="space-y-2.5">
-          <label class="flex items-center gap-2">
-            <span class="w-24 text-navy font-bold">FAKÜLTE:</span>
-            <input type="text" id="student-faculty" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Fakülte Adı" />
-          </label>
-          <label class="flex items-center gap-2">
-            <span class="w-24 text-navy font-bold">BÖLÜM:</span>
-            <input type="text" id="student-dept" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Bölüm Adı" />
-          </label>
+        <div class="student-field">
+          <label for="stuFaculty">FAKÜLTE:</label>
+          <input id="stuFaculty" type="text" placeholder="Fakülte" oninput="saveHeader()" />
+        </div>
+        <div class="student-field">
+          <label for="stuNo">NO:</label>
+          <input id="stuNo" type="text" placeholder="Öğrenci No" oninput="saveHeader()" />
+        </div>
+        <div class="student-field">
+          <label for="stuDept">BÖLÜM:</label>
+          <input id="stuDept" type="text" placeholder="Bölüm" oninput="saveHeader()" />
         </div>
       </div>
 
-      <!-- Centered Official Header Box -->
-      <div class="border-2 border-navy rounded-xl py-5 px-4 text-center mb-8 bg-slate-50/70">
-        <!-- Simple academic emblem -->
-        <div class="mx-auto mb-2 w-10 h-10 flex items-center justify-center rounded-full border-2 border-navy text-navy">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
-          </svg>
-        </div>
-        <h2 class="exam-serif text-base sm:text-lg font-bold tracking-wide text-navy">YEDİTEPE ÜNİVERSİTESİ</h2>
-        <p class="exam-serif text-sm font-semibold text-slate-800">EĞİTİM FAKÜLTESİ</p>
-        <p class="text-xs sm:text-sm font-bold text-slate-900 mt-1">AFYA 101 YABANCILAR İÇİN TÜRK DİLİ VE KÜLTÜRÜ 1</p>
-        <p id="exam-header-subtitle" class="text-xs sm:text-sm font-bold text-navy mt-0.5">ÖRNEK FİNAL SINAVI 1 (A1 SEVİYESİ)</p>
-        <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1.5 tracking-wider">SÜRE: 60 DK / TOPLAM: 80 PUAN</p>
+      <!-- Official Centered University Header -->
+      <div class="uni-header">
+        <svg class="uni-emblem" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true">
+          <path d="M32 4L4 44h10l18-26 18 26h10L32 4zm0 16L18 44h7l7-11 7 11h7L32 20z" />
+        </svg>
+        <h2>YEDİTEPE ÜNİVERSİTESİ</h2>
+        <p class="fac">EĞİTİM FAKÜLTESİ</p>
+        <p class="course">AFYA 101 YABANCILAR İÇİN TÜRK DİLİ VE KÜLTÜRÜ 1</p>
+        <p class="exam-name" id="examHeaderTitle">ÖRNEK FİNAL SINAVI 1 (A1 SEVİYESİ)</p>
+        <p class="meta">SÜRE: 60 DK &nbsp;/&nbsp; TOPLAM: 80 PUAN</p>
       </div>
 
       <!-- 1. BÖLÜM: GRAMER -->
-      <section class="mb-10">
-        <div class="flex items-center justify-between border-b-2 border-navy pb-1.5 mb-5">
-          <h3 class="text-base sm:text-lg font-bold text-navy">1. BÖLÜM: GRAMER</h3>
-          <span class="text-xs font-bold text-slate-500">64 Puan</span>
+      <section>
+        <div class="section-head">
+          <h3>1. BÖLÜM: GRAMER</h3>
+          <span class="section-pts">64 Puan</span>
         </div>
 
-        <!-- Section A -->
-        <div class="mb-9">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h4 class="text-sm sm:text-base font-bold text-slate-900">A. Aşağıdaki sorulara cevap veriniz. (10X3P)</h4>
-            <span class="rtl-note text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
-              أسئلة مقالية — يُظهر نموذج الإجابة بعد التصحيح مع أزرار التقييم الذاتي
-            </span>
-          </div>
-          <div id="part-1a-container" class="space-y-4"></div>
+        <h4 class="sub-head">A. Aşağıdaki sorulara cevap veriniz. (10X3P)</h4>
+        <div id="part1AContainer" class="q-list"></div>
+
+        <h4 class="sub-head">
+          B. Aşağıdaki boşluklarda uygun ekleri kullanınız. İyelik (Possessive) ve ad durum ekleri ile (-DA / -DAn / -A / -(y)I) tamamlayınız. (17X2P)
+        </h4>
+        <div class="rtl-note no-print">
+          💡 اكتب <strong>اللاحقة فقط</strong> داخل كل فراغ (مثال: <span class="mono"><strong>ım</strong></span> أو <span class="mono"><strong>de</strong></span> أو <span class="mono"><strong>ta</strong></span>). يتم تجاهل الفواصل العليا والمسافات الزائدة تلقائياً عند التصحيح.
         </div>
-
-        <!-- Section B -->
-        <div class="print-break">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-              B. Aşağıdaki boşluklarda uygun ekleri kullanınız. İyelik (Possessive) ve ad durum ekleri ile (-DA / -DAn / -A / -(y)I) tamamlayınız. (17X2P)
-            </h4>
-          </div>
-
-          <div class="rtl-note flex flex-wrap items-center justify-between gap-2 bg-blue-50/70 border border-blue-200 rounded-xl px-3.5 py-2.5 mb-4">
-            <p class="text-xs sm:text-sm text-navy font-semibold">
-              اكتب اللاحقة فقط داخل كل فراغ (مثال: <span dir="ltr" class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">ım</span> أو <span dir="ltr" class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">de</span> أو <span dir="ltr" class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">'ta</span>).
-            </p>
-            <button type="button" onclick="toggleCheatSheet()" class="no-print text-xs font-bold text-navy bg-white hover:bg-navy hover:text-white border border-navy/30 px-3 py-1 rounded-lg transition">
-              إظهار قائمة اللواحق المساعدة (-DA / -DAn / -A / -(y)I)
-            </button>
-          </div>
-
-          <!-- Optional Collapsible Cheat-sheet -->
-          <div id="cheat-sheet" class="no-print hidden rtl-note mb-5 bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm">
-            <h5 class="font-bold text-amber-900 mb-2">ملخص سريع لقواعد التوافق الصوتي (A1):</h5>
-            <div class="overflow-x-auto">
-              <table class="w-full text-right border-collapse">
-                <thead>
-                  <tr class="border-b border-amber-300 text-amber-900">
-                    <th class="py-1.5 px-2">اللاحقة</th>
-                    <th class="py-1.5 px-2">القاعدة</th>
-                    <th class="py-1.5 px-2">الأشكال</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-amber-200/70 text-slate-800">
-                  <tr>
-                    <td class="py-1.5 px-2 font-bold" dir="ltr">-DA (في / عند)</td>
-                    <td class="py-1.5 px-2">توافق ثنائي (a,ı,o,u → a / e,i,ö,ü → e) + قاعدة Fıstıkçı Şahap (d→t)</td>
-                    <td class="py-1.5 px-2 font-mono" dir="ltr">-da, -de, -ta, -te</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 px-2 font-bold" dir="ltr">-DAn (من)</td>
-                    <td class="py-1.5 px-2">نفس قاعدة التواجد -DA مع إضافة n</td>
-                    <td class="py-1.5 px-2 font-mono" dir="ltr">-dan, -den, -tan, -ten</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 px-2 font-bold" dir="ltr">-(y)A (إلى)</td>
-                    <td class="py-1.5 px-2">توافق ثنائي، ونضيف y للوقاية بعد الحرف الصوتي</td>
-                    <td class="py-1.5 px-2 font-mono" dir="ltr">-a, -e, -ya, -ye</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 px-2 font-bold" dir="ltr">-(y)I (المفعول به)</td>
-                    <td class="py-1.5 px-2">توافق رباعي (a,ı→ı / e,i→i / o,u→u / ö,ü→ü) + y للوقاية</td>
-                    <td class="py-1.5 px-2 font-mono" dir="ltr">-ı, -i, -u, -ü, -yı, -yi, -yu, -yü</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 px-2 font-bold" dir="ltr">İyelik (الملكية)</td>
-                    <td class="py-1.5 px-2">حسب الضمير: Ben, Biz, Onun/Onların</td>
-                    <td class="py-1.5 px-2 font-mono" dir="ltr">-(I)m, -(I)mIz, -(s)I</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Paragraph Container -->
-          <div id="part-1b-container" class="p-4 sm:p-6 bg-slate-50/70 border border-slate-200 rounded-xl text-[15px] sm:text-base leading-[2.4] text-slate-900 exam-serif"></div>
-        </div>
+        <div id="part1BContainer" class="cloze-box"></div>
       </section>
 
       <!-- 2. BÖLÜM: OKUMA ANLAMA -->
-      <section class="mb-8 print-break">
-        <div class="flex items-center justify-between border-b-2 border-navy pb-1.5 mb-5">
-          <h3 class="text-base sm:text-lg font-bold text-navy">2. BÖLÜM: OKUMA ANLAMA</h3>
-          <span class="text-xs font-bold text-slate-500">16 Puan</span>
+      <section>
+        <div class="section-head">
+          <h3>2. BÖLÜM: OKUMA ANLAMA</h3>
+          <span class="section-pts">16 Puan</span>
         </div>
 
-        <!-- Reading Passage Card -->
-        <div class="mb-6 bg-slate-50 border border-slate-200 border-l-4 border-l-navy rounded-xl p-5 sm:p-6">
-          <h4 id="reading-title" class="exam-serif text-lg font-bold text-navy mb-2 tracking-wide"></h4>
-          <p id="reading-passage" class="exam-serif text-[15px] sm:text-base leading-relaxed text-slate-800"></p>
+        <h4 class="sub-head">Paragrafı okuyun ve sorulara cevap veriniz. (4X3 P)</h4>
+        <div class="passage-card">
+          <h5 id="readingTitle" class="passage-title"></h5>
+          <p id="readingPassage" class="passage-text"></p>
         </div>
 
-        <!-- Reading Open Questions -->
-        <div class="mb-8">
-          <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Paragrafı okuyun ve sorulara cevap veriniz. (4X3 P)</h4>
-          <div id="part-2a-container" class="space-y-4"></div>
-        </div>
+        <div id="part2AContainer" class="q-list"></div>
 
-        <!-- True / False Questions -->
-        <div class="print-break">
-          <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Doğru mu, yanlış mı? (4X1 P)</h4>
-          <div id="part-2b-container" class="space-y-3"></div>
-        </div>
+        <h4 class="sub-head">Doğru mu, yanlış mı? (4X1 P)</h4>
+        <div id="part2BContainer" class="tf-list"></div>
       </section>
 
-      <!-- Action Bar at bottom of Exam Paper -->
-      <div class="no-print rtl-note border-t-2 border-slate-200 pt-6 mt-8 flex flex-wrap items-center justify-center gap-3">
-        <button type="button" onclick="gradeExam()" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
-          <span>✅</span>
-          <span>تصحيح الامتحان وعرض الإجابات</span>
-        </button>
-        <button type="button" id="toggle-key-btn" onclick="toggleAnswerKey()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy border border-slate-300 font-bold text-sm transition">
-          إظهار نموذج الإجابة الكامل
-        </button>
-        <button type="button" onclick="openResetModal()" class="px-5 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition">
-          إعادة المحاولة / مسح الإجابات
-        </button>
+      <!-- Action Buttons -->
+      <div class="action-bar no-print">
+        <button type="button" class="btn-primary" onclick="gradeExam()">✅ تصحيح الامتحان</button>
+        <button type="button" class="btn-secondary" id="toggleKeyBtn" onclick="toggleAnswerKey()">إظهار نموذج الإجابة</button>
+        <button type="button" class="btn-danger" onclick="showResetConfirm()">إعادة تعيين النموذج</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">🖨️ طباعة / PDF</button>
       </div>
 
-      <!-- Inline Reset Confirmation Modal (No native confirm/alert) -->
-      <div id="reset-modal" class="no-print rtl-note hidden mt-4 bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-sm font-bold text-rose-800">هل أنت متأكد من مسح جميع إجابات هذا النموذج؟</p>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="confirmResetExam()" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">نعم، امسح الإجابات</button>
-          <button type="button" onclick="closeResetModal()" class="px-4 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold transition">إلغاء</button>
+      <!-- Inline Reset Confirmation -->
+      <div id="resetConfirm" class="reset-confirm no-print">
+        <span>هل أنت متأكد من مسح جميع إجابات هذا النموذج؟</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-danger" style="padding:6px 14px;" onclick="confirmReset()">نعم، امسح</button>
+          <button type="button" class="btn-secondary" style="padding:6px 14px;" onclick="hideResetConfirm()">إلغاء</button>
         </div>
       </div>
 
-      <!-- Results Summary Dashboard -->
-      <div id="results-dashboard" class="no-print rtl-note hidden mt-8 bg-slate-50 border-2 border-navy/20 rounded-2xl p-5 sm:p-7">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="text-center md:text-right">
-            <span id="performance-badge" class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-navy text-white"></span>
-            <h4 class="text-xl sm:text-2xl font-extrabold text-navy">ملخص النتيجة النهائية</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              يمكنك تعديل درجات الأسئلة المقالية (1.A و 2.A) باستخدام أزرار التقييم الذاتي أسفل كل سؤال، وستتحدث النتيجة تلقائيًا.
+      <!-- Score Breakdown Dashboard -->
+      <div id="resultsDashboard" class="results-card no-print">
+        <div class="results-top">
+          <div>
+            <span id="tierBadge" class="tier-badge"></span>
+            <h4 style="margin:0; font-size:1.25rem; color:var(--navy);">ملخص النتيجة النهائية</h4>
+            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--muted);">
+              الأسئلة الموضوعية (Gramer B و Doğru/Yanlış) تُصحَّح تلقائياً. قيّم إجاباتك المقالية بالأسفل لحساب درجتك الدقيقة من 80.
             </p>
           </div>
-          <div class="flex flex-col items-center bg-white border border-slate-200 rounded-2xl px-6 py-4 shadow-sm min-w-[170px]">
-            <div class="text-3xl font-extrabold text-navy"><span id="total-score-num">0</span><span class="text-lg text-slate-400 font-semibold"> / 80</span></div>
-            <div id="total-score-pct" class="text-sm font-bold text-emerald-700 mt-0.5">0%</div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-2">
-              <div id="total-score-bar" class="h-full bg-navy transition-all duration-500" style="width: 0%"></div>
-            </div>
+          <div class="score-box">
+            <div class="score-big"><span id="totalScoreNum">0</span><span style="font-size:1.1rem; color:#94a3b8;"> / 80</span></div>
+            <div class="score-pct" id="totalScorePct">0%</div>
           </div>
         </div>
 
-        <!-- Section Breakdown -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-            <p class="text-xs text-slate-500 font-semibold">1. Bölüm A (أسئلة كتابية)</p>
-            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-1a">0</span> / 30</p>
+        <div class="bars-grid">
+          <div class="bar-card">
+            <div class="bar-label">Gramer A (مقالي)</div>
+            <div class="bar-val"><span id="score1A">0</span> / 30</div>
+            <div class="progress-track"><div class="progress-fill" id="bar1A" style="width:0%"></div></div>
           </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-            <p class="text-xs text-slate-500 font-semibold">1. Bölüm B (اللواحق — تلقائي)</p>
-            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-1b">0</span> / 34</p>
+          <div class="bar-card">
+            <div class="bar-label">Gramer B (تلقائي)</div>
+            <div class="bar-val"><span id="score1B">0</span> / 34</div>
+            <div class="progress-track"><div class="progress-fill" id="bar1B" style="width:0%; background:var(--teal);"></div></div>
           </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-            <p class="text-xs text-slate-500 font-semibold">2. Bölüm A (أسئلة القراءة)</p>
-            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-2a">0</span> / 12</p>
+          <div class="bar-card">
+            <div class="bar-label">Okuma Anlama – Cevap</div>
+            <div class="bar-val"><span id="score2A">0</span> / 12</div>
+            <div class="progress-track"><div class="progress-fill" id="bar2A" style="width:0%"></div></div>
           </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-            <p class="text-xs text-slate-500 font-semibold">2. Bölüm B (Doğru / Yanlış — تلقائي)</p>
-            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-2b">0</span> / 4</p>
+          <div class="bar-card">
+            <div class="bar-label">Doğru / Yanlış (تلقائي)</div>
+            <div class="bar-val"><span id="score2B">0</span> / 4</div>
+            <div class="progress-track"><div class="progress-fill" id="bar2B" style="width:0%; background:var(--teal);"></div></div>
           </div>
         </div>
       </div>
-
     </article>
+
+    <!-- All-Models Summary Comparison Panel -->
+    <section class="summary-panel no-print">
+      <h3>📊 مقارنة التقدم في النماذج الستة</h3>
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>النموذج</th>
+              <th>الشخصيات</th>
+              <th>الحالة</th>
+              <th>الدرجة</th>
+              <th>الانتقال</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
     // =========================================================================
-    // 1. EXAM DATA (Exact content from prompt)
+    // 1. EXACT DATA FOR ALL 6 EXAM MODELS
     // =========================================================================
-    const EXAMS = {
-      1: {
-        subtitle: "ÖRNEK FİNAL SINAVI 1 (A1 SEVİYESİ)",
+    const MODELS = [
+      {
+        id: 1,
+        label: "النموذج 1",
+        pair: "Zeynep & Carlos",
+        headerTitle: "ÖRNEK FİNAL SINAVI 1 (A1 SEVİYESİ)",
         part1A: [
-          { q: "Saat kaçta kahvaltı yapıyorsun? (08.30)", model: "Saat sekiz buçukta kahvaltı yapıyorum.", hint: ["sekiz buçuk"], note: "" },
-          { q: "Ankara’ya ne zaman geldin?", model: "Ben 5 Eylül’de / geçen ay Ankara’ya geldim.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
-          { q: "En sevdiğin mevsim hangisi?", model: "En sevdiğim mevsim yaz.", hint: null, note: "إجابة شخصية (مثال: yaz, kış, ilkbahar, sonbahar)." },
-          { q: "Bu akşam ne yapmak istiyorsun?", model: "Bu akşam film izlemek istiyorum.", hint: null, note: "إجابة شخصية باستخدام قاعدة (-mak/-mek istiyorum)." },
-          { q: "Saat kaç? (14.45)", model: "Saat üçe çeyrek var.", hint: ["üçe çeyrek var", "on beşe çeyrek var"], note: "" },
-          { q: "Saat kaç? (09.15)", model: "Saat dokuzu çeyrek geçiyor.", hint: ["dokuzu çeyrek geçiyor"], note: "" },
-          { q: "Dün sabah okulda mıydın?", model: "Evet, dün sabah okuldaydım. / Hayır, dün sabah okulda değildim.", hint: null, note: "إجابة شخصية بـ Evet أو Hayır في الماضي." },
-          { q: "Dün akşam ne yaptın?", model: "Dün akşam ders çalıştım / kitap okudum.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
-          { q: "Geçen hafta sonu nereye gittin?", model: "Geçen hafta sonu parka / sinemaya gittim.", hint: null, note: "إجابة شخصية في الماضي مع لاحقة الاتجاه (-A)." },
-          { q: "Saat kaçta derse giriyorsun? (10.40)", model: "Saat on kırkta (veya: on bire yirmi kala) derse giriyorum.", hint: ["on kırk", "on bire yirmi"], note: "" }
+          { q: "Saat kaçta kahvaltı yapıyorsun? (08.30)", ans: "Saat sekiz buçukta kahvaltı yapıyorum." },
+          { q: "Ankara’ya ne zaman geldin?", ans: "Ben 5 Eylül’de / geçen ay Ankara’ya geldim. (İجابة شخصية بالماضي)" },
+          { q: "En sevdiğin mevsim hangisi?", ans: "En sevdiğim mevsim yaz. (İجابة شخصية)" },
+          { q: "Bu akşam ne yapmak istiyorsun?", ans: "Bu akşam film izlemek istiyorum. (İجابة شخصية بـ -mak istiyorum)" },
+          { q: "Saat kaç? (14.45)", ans: "Saat üçe çeyrek var." },
+          { q: "Saat kaç? (09.15)", ans: "Saat dokuzu çeyrek geçiyor." },
+          { q: "Dün sabah okulda mıydın?", ans: "Evet, dün sabah okuldaydım. / Hayır, dün sabah okulda değildim." },
+          { q: "Dün akşam ne yaptın?", ans: "Dün akşam ders çalıştım / kitap okudum. (İجابة شخصية بالماضي)" },
+          { q: "Geçen hafta sonu nereye gittin?", ans: "Geçen hafta sonu parka / sinemaya gittim. (İجابة شخصية بالماضي + -A)" },
+          { q: "Saat kaçta derse giriyorsun? (10.40)", ans: "Saat on kırkta (veya: on bire yirmi kala) derse giriyorum." }
         ],
-        part1BText: "Benim ad[1] Zeynep. Ben üniversite[2] okuyorum. Benim anne[3] hemşire ve baba[4] mühendis. Bizim ev[5] Beşiktaş[6] . İki abla[7] ve bir erkek kardeş[8] var. Onlar aynı şirkette çalışıyor. Onların ofis[9] Şişli[10] . Biz her sabah ev[11] erken çıkıyoruz ve otobüs[12] biniyoruz. Biz bu mahalle[13] çok seviyoruz. Hafta sonları kahvaltı[14] sonra sahil[15] gidiyoruz. Geçen cumartesi arkadaşlarımla bir lokanta[16] oturduk ve çay içtik. Saat beş buçuk[17] eve döndük.",
-        part1BAnswers: {
-          1: { display: "ım", accepted: ["ım", "adım"] },
-          2: { display: "de", accepted: ["de", "üniversitede"] },
-          3: { display: "m", accepted: ["m", "annem"] },
-          4: { display: "m", accepted: ["m", "babam"] },
-          5: { display: "imiz", accepted: ["imiz", "evimiz"] },
-          6: { display: "'ta", accepted: ["ta", "beşiktaşta"] },
-          7: { display: "m", accepted: ["m", "ablam"] },
-          8: { display: "im", accepted: ["im", "kardeşim"] },
-          9: { display: "i", accepted: ["i", "leri", "ofisi", "ofisleri"] },
-          10: { display: "'de", accepted: ["de", "şişlide"] },
-          11: { display: "den", accepted: ["den", "imizden", "evden", "evimizden"] },
-          12: { display: "e", accepted: ["e", "otobüse"] },
-          13: { display: "yi", accepted: ["yi", "mahalleyi"] },
-          14: { display: "dan", accepted: ["dan", "kahvaltıdan"] },
-          15: { display: "e", accepted: ["e", "sahile"] },
-          16: { display: "da", accepted: ["da", "lokantada"] },
-          17: { display: "ta", accepted: ["ta", "buçukta"] }
+        part1BText: "Benim ad[1] Zeynep. Ben üniversite[2] okuyorum. Benim anne[3] hemşire ve baba[4] mühendis. Bizim ev[5] Beşiktaş’[6]. İki abla[7] ve bir erkek kardeş[8] var. Onlar aynı şirkette çalışıyor. Onların ofis[9] Şişli’[10]. Biz her sabah ev[11] erken çıkıyoruz ve otobüs[12] biniyoruz. Biz bu mahalle[13] çok seviyoruz. Hafta sonları kahvaltı[14] sonra sahil[15] gidiyoruz. Geçen cumartesi arkadaşlarımla bir lokanta[16] oturduk ve çay içtik. Saat beş buçuk[17] eve döndük.",
+        part1BAns: {
+          1: ["ım"], 2: ["de"], 3: ["m"], 4: ["m"], 5: ["imiz"], 6: ["ta"],
+          7: ["m"], 8: ["im"], 9: ["i", "leri"], 10: ["de"], 11: ["den", "imizden"],
+          12: ["e"], 13: ["yi"], 14: ["dan"], 15: ["e"], 16: ["da"], 17: ["ta"]
         },
         readingTitle: "CARLOS",
         readingPassage: "Benim adım Carlos. İspanyolum. Madrid’de bir restoranda çalışıyorum. Ben aşçıyım. Restorandan üç ay izin aldım ve bir ay önce İzmir’e geldim. Madrid’de çok turist var, ama Türk turistler de geliyor. Onlar Türkçe sorular soruyorlar, ama ben Türkçe anlamıyorum. Ben Türk yemeklerini öğrenmek ve turistlerle konuşmak istiyorum, ama Türkçe bilmiyorum. Bu yüzden burada sabahları Türkçe kursuna gidiyorum. Öğleden sonra bir Türk restoranında çalışıyorum. Alsancak’ta küçük bir ev kiraladım. Evim kursa, denize, marketlere ve kafelere yakın. Burada yeni arkadaşlarım var. Onlar bana her zaman yardım ediyorlar. Bunun için burada hayatım çok güzel, ama ailemi ve kedimi çok özledim.",
         part2A: [
-          { q: "O İspanya’da nerede çalışıyor?", model: "O Madrid’de bir restoranda çalışıyor." },
-          { q: "O İzmir’e ne zaman geldi?", model: "O bir ay önce İzmir’e geldi." },
-          { q: "Neden Türkçe öğrenmek istiyor?", model: "Türk yemeklerini öğrenmek ve turistlerle konuşmak istiyor. (Çünkü Türkçe bilmiyor.)" },
-          { q: "Onun hayatı burada zor mu? Neden?", model: "Hayır, onun hayatı burada zor değil / çok güzel; çünkü yeni arkadaşları var ve onlar ona her zaman yardım ediyorlar." }
+          { q: "O İspanya’da nerede çalışıyor?", ans: "O Madrid’de bir restoranda çalışıyor." },
+          { q: "O İzmir’e ne zaman geldi?", ans: "O bir ay önce İzmir’e geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", ans: "Türk yemeklerini öğrenmek ve turistlerle konuşmak istiyor. (Çünkü Türkçe bilmiyor ve anlamıyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", ans: "Hayır, onun hayatı burada zor değil / çok güzel; çünkü yeni arkadaşları var ve onlar ona her zaman yardım ediyorlar." }
         ],
         part2B: [
-          { num: 5, text: "Onun evi denize uzak.", ans: "Y" },
-          { num: 6, text: "Carlos sabahları Türkçe kursuna gidiyor.", ans: "D" },
-          { num: 7, text: "Carlos Madrid’de Türkçe öğreniyor.", ans: "Y" },
-          { num: 8, text: "Carlos ailesini ve kedisini çok özledi.", ans: "D" }
+          { num: 5, text: "Onun evi denize uzak.", ans: "Y", note: "Evim denize yakın." },
+          { num: 6, text: "Carlos sabahları Türkçe kursuna gidiyor.", ans: "D", note: "" },
+          { num: 7, text: "Carlos Madrid’de Türkçe öğreniyor.", ans: "Y", note: "İzmir’de Türkçe kursuna gidiyor." },
+          { num: 8, text: "Carlos ailesini ve kedisini çok özledi.", ans: "D", note: "" }
         ]
       },
-      2: {
-        subtitle: "ÖRNEK FİNAL SINAVI 2 (A1 SEVİYESİ)",
+      {
+        id: 2,
+        label: "النموذج 2",
+        pair: "Emir & Hana",
+        headerTitle: "ÖRNEK FİNAL SINAVI 2 (A1 SEVİYESİ)",
         part1A: [
-          { q: "Saat kaçta işe gidiyorsun? (09.30)", model: "Saat dokuz buçukta işe gidiyorum.", hint: ["dokuz buçuk"], note: "" },
-          { q: "Türkiye’ye ne zaman geldin?", model: "Ben geçen yıl / eylülde Türkiye’ye geldim.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
-          { q: "En sevdiğin renk hangisi?", model: "En sevdiğim renk mavi.", hint: null, note: "إجابة شخصية (مثال: mavi, kırmızı, siyah)." },
-          { q: "Yaz tatilinde ne yapmak istiyorsun?", model: "Yaz tatilinde denize gitmek / yüzmek istiyorum.", hint: null, note: "إجابة شخصية باستخدام قاعدة (-mak/-mek istiyorum)." },
-          { q: "Saat kaç? (16.45)", model: "Saat beşe çeyrek var.", hint: ["beşe çeyrek var", "on yediye çeyrek var"], note: "" },
-          { q: "Saat kaç? (07.15)", model: "Saat yediyi çeyrek geçiyor.", hint: ["yediyi çeyrek geçiyor"], note: "" },
-          { q: "Geçen pazar işte miydin?", model: "Evet, geçen pazar işteydim. / Hayır, geçen pazar işte değildim.", hint: null, note: "إجابة شخصية بـ Evet أو Hayır في الماضي." },
-          { q: "Geçen cuma ne yaptın?", model: "Geçen cuma arkadaşlarımla buluştum.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
-          { q: "Geçen yaz tatilde nereye gittin?", model: "Geçen yaz tatilde Antalya’ya gittim.", hint: null, note: "إجابة شخصية في الماضي مع لاحقة الاتجاه (-A)." },
-          { q: "Saat kaçta eve dönüyorsun? (17.20)", model: "Saat beş yirmide (veya: beşi yirmi geçe) eve dönüyorum.", hint: ["beş yirmi", "beşi yirmi", "on yedi yirmi"], note: "" }
+          { q: "Saat kaçta işe gidiyorsun? (09.30)", ans: "Saat dokuz buçukta işe gidiyorum." },
+          { q: "Türkiye’ye ne zaman geldin?", ans: "Ben geçen yıl / eylülde Türkiye’ye geldim. (İجابة شخصية)" },
+          { q: "En sevdiğin renk hangisi?", ans: "En sevdiğim renk mavi. (İجابة شخصية)" },
+          { q: "Yaz tatilinde ne yapmak istiyorsun?", ans: "Yaz tatilinde denize gitmek / yüzmek istiyorum. (İجابة شخصية)" },
+          { q: "Saat kaç? (16.45)", ans: "Saat beşe çeyrek var." },
+          { q: "Saat kaç? (07.15)", ans: "Saat yediyi çeyrek geçiyor." },
+          { q: "Geçen pazar işte miydin?", ans: "Evet, geçen pazar işteydim. / Hayır, geçen pazar işte değildim." },
+          { q: "Geçen cuma ne yaptın?", ans: "Geçen cuma arkadaşlarımla buluştum. (İجابة شخصية)" },
+          { q: "Geçen yaz tatilde nereye gittin?", ans: "Geçen yaz tatilde Antalya’ya gittim. (İجابة شخصية)" },
+          { q: "Saat kaçta eve dönüyorsun? (17.20)", ans: "Saat beş yirmide (veya: beşi yirmi geçe) eve dönüyorum." }
         ],
-        part1BText: "Benim ad[1] Emir. Ben lise[2] son sınıftayım. Benim anne[3] öğretmen ve baba[4] doktor. Bizim aile[5] Ankara[6] yaşıyor. Bir küçük kardeş[7] var. Onun okul[8] Çankaya[9] . Bizim ev[10] park[11] çok yakın. Her sabah ev[12] erken çıkıyorum ve metro[13] biniyorum. Ders[14] sonra kütüphane[15] gidiyorum. Ben o kütüphane[16] çok seviyorum. Geçen cumartesi orada bütün gün ders çalıştım. Saat dört buçuk[17] eve döndüm.",
-        part1BAnswers: {
-          1: { display: "ım", accepted: ["ım", "adım"] },
-          2: { display: "de", accepted: ["de", "lisede"] },
-          3: { display: "m", accepted: ["m", "annem"] },
-          4: { display: "m", accepted: ["m", "babam"] },
-          5: { display: "miz", accepted: ["miz", "ailemiz"] },
-          6: { display: "'da", accepted: ["da", "ankarada"] },
-          7: { display: "im", accepted: ["im", "kardeşim"] },
-          8: { display: "u", accepted: ["u", "okulu"] },
-          9: { display: "'da", accepted: ["da", "çankayada"] },
-          10: { display: "imiz", accepted: ["imiz", "evimiz"] },
-          11: { display: "a", accepted: ["a", "parka"] },
-          12: { display: "den", accepted: ["den", "imizden", "evden", "evimizden"] },
-          13: { display: "ya", accepted: ["ya", "metroya"] },
-          14: { display: "ten", accepted: ["ten", "dersten"] },
-          15: { display: "ye", accepted: ["ye", "kütüphaneye"] },
-          16: { display: "yi", accepted: ["yi", "kütüphaneyi"] },
-          17: { display: "ta", accepted: ["ta", "buçukta"] }
+        part1BText: "Benim ad[1] Emir. Ben lise[2] son sınıftayım. Benim anne[3] öğretmen ve baba[4] doktor. Bizim aile[5] Ankara’[6] yaşıyor. Bir küçük kardeş[7] var. Onun okul[8] Çankaya’[9]. Bizim ev[10] park[11] çok yakın. Her sabah ev[12] erken çıkıyorum ve metro[13] biniyorum. Ders[14] sonra kütüphane[15] gidiyorum. Ben o kütüphane[16] çok seviyorum. Geçen cumartesi orada bütün gün ders çalıştım. Saat dört buçuk[17] eve döndüm.",
+        part1BAns: {
+          1: ["ım"], 2: ["de"], 3: ["m"], 4: ["m"], 5: ["miz"], 6: ["da"],
+          7: ["im"], 8: ["u"], 9: ["da"], 10: ["imiz"], 11: ["a"], 12: ["den", "imizden"],
+          13: ["ya"], 14: ["ten"], 15: ["ye"], 16: ["yi"], 17: ["ta"]
         },
         readingTitle: "HANA",
         readingPassage: "Benim adım Hana. Japonum. Tokyo’da bir şirkette çalışıyorum. Ben mimarım. Şirketten altı ay izin aldım ve üç ay önce Bursa’ya geldim. Tokyo’da çok iş var, ama benim şirketim şimdi Bursa’da yeni bir proje yapıyor. Benim Türk arkadaşlarım az İngilizce konuşuyorlar. Bazen onlarla konuşmak zor oluyor. Ben onlarla Türkçe konuşmak istiyorum, ama Türkçe bilmiyorum. Bu yüzden hafta içi sabahları Türkçe kursuna gidiyorum. Kurstan sonra ofiste çalışıyorum. Nilüfer’de güzel bir ev kiraladım. Evim metroya, okula, markete ve parka yakın. Bursa’da insanlar çok iyi. Onlar bana her zaman yardım ediyorlar. Bunun için burada hayatım kolay, ama ailemi ve Tokyo’yu çok özledim.",
         part2A: [
-          { q: "O Japonya’da nerede çalışıyor?", model: "O Tokyo’da bir şirkette çalışıyor." },
-          { q: "O Bursa’ya ne zaman geldi?", model: "O üç ay önce Bursa’ya geldi." },
-          { q: "Neden Türkçe öğrenmek istiyor?", model: "Türk arkadaşlarıyla Türkçe konuşmak istiyor. (Çünkü Türkçe bilmiyor ve bazen onlarla konuşmak zor oluyor.)" },
-          { q: "Onun hayatı burada zor mu? Neden?", model: "Hayır, onun hayatı burada zor değil / kolay; çünkü Bursa’da insanlar çok iyi ve ona her zaman yardım ediyorlar." }
+          { q: "O Japonya’da nerede çalışıyor?", ans: "O Tokyo’da bir şirkette çalışıyor." },
+          { q: "O Bursa’ya ne zaman geldi?", ans: "O üç ay önce Bursa’ya geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", ans: "Türk arkadaşlarıyla Türkçe konuşmak istiyor. (Çünkü onlar az İngilizce konuşuyorlar ve bazen onlarla konuşmak zor oluyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", ans: "Hayır, onun hayatı burada zor değil / kolay; çünkü Bursa’da insanlar çok iyi ve ona her zaman yardım ediyorlar." }
         ],
         part2B: [
-          { num: 5, text: "Hana’nın evi metroya yakın.", ans: "D" },
-          { num: 6, text: "Hana hafta sonları Türkçe kursuna gidiyor.", ans: "Y" },
-          { num: 7, text: "Hana Japonya’da doktor.", ans: "Y" },
-          { num: 8, text: "Hana ailesini ve Tokyo’yu çok özledi.", ans: "D" }
+          { num: 5, text: "Hana’nın evi metroya yakın.", ans: "D", note: "" },
+          { num: 6, text: "Hana hafta sonları Türkçe kursuna gidiyor.", ans: "Y", note: "Hafta içi sabahları kursa gidiyor." },
+          { num: 7, text: "Hana Japonya’da doktor.", ans: "Y", note: "Mimar." },
+          { num: 8, text: "Hana ailesini ve Tokyo’yu çok özledi.", ans: "D", note: "" }
+        ]
+      },
+      {
+        id: 3,
+        label: "النموذج 3",
+        pair: "Elif & Lucas",
+        headerTitle: "ÖRNEK FİNAL SINAVI 3 (A1 SEVİYESİ)",
+        part1A: [
+          { q: "Saat kaçta yemek yiyorsun? (12.30)", ans: "Saat on iki buçukta yemek yiyorum." },
+          { q: "İzmir’e ne zaman gittin?", ans: "Geçen yaz / iki ay önce İzmir’e gittim. (İجابة شخصية)" },
+          { q: "En sevdiğin şehir hangisi?", ans: "En sevdiğim şehir İstanbul / Kahire. (İجابة شخصية)" },
+          { q: "Yarın ne yapmak istiyorsun?", ans: "Yarın arkadaşlarımla buluşmak istiyorum. (İجابة شخصية)" },
+          { q: "Saat kaç? (10.45)", ans: "Saat on bire çeyrek var." },
+          { q: "Saat kaç? (13.15)", ans: "Saat biri çeyrek geçiyor (veya: on üçü çeyrek geçiyor)." },
+          { q: "Dün akşam sinemada mıydın?", ans: "Evet, dün akşam sinemadaydım. / Hayır, dün akşam sinemada değildim." },
+          { q: "Geçen cumartesi ne yaptın?", ans: "Geçen cumartesi alışveriş yaptım. (İجابة شخصية)" },
+          { q: "Geçen kış tatilde nereye gittin?", ans: "Geçen kış tatilde Uludağ’a gittim. (İجابة شخصية)" },
+          { q: "Saat kaçta uyuyorsun? (22.40)", ans: "Saat yirmi iki kırkta (veya: on bire yirmi kala) uyuyorum." }
+        ],
+        part1BText: "Benim ad[1] Elif. Ben İstanbul’[2] yaşıyorum. Benim teyze[3] eczacı ve dayı[4] avukat. Bizim ev[5] Üsküdar’[6]. Bir abla[7] ve bir kız kardeş[8] var. Onların okul[9] Kadıköy’[10]. Biz hafta sonu ev[11] çıkıyoruz ve vapur[12] biniyoruz. Ben deniz[13] çok seviyorum. Öğle[14] sonra çarşı[15] gidiyoruz. Orada bir kafe[16] oturuyoruz. Saat altı buçuk[17] eve dönüyoruz.",
+        part1BAns: {
+          1: ["ım"], 2: ["da"], 3: ["m"], 4: ["m"], 5: ["imiz"], 6: ["da"],
+          7: ["m"], 8: ["im"], 9: ["u", "ları"], 10: ["de"], 11: ["den", "imizden"],
+          12: ["a"], 13: ["i"], 14: ["den"], 15: ["ya"], 16: ["de"], 17: ["ta"]
+        },
+        readingTitle: "LUCAS",
+        readingPassage: "Benim adım Lucas. Fransızım. Paris’te bir otelde çalışıyorum. Ben resepsiyonistim. Otelden beş ay izin aldım ve iki hafta önce Antalya’ya geldim. Paris’te her yıl çok turist var, Türk turistler de otelimize geliyorlar. Onlar bazen İngilizce ve Fransızca konuşmuyorlar. Ben onlara yardım etmek istiyorum, ama Türkçe bilmiyorum. Bu yüzden şimdi hafta içi öğleden sonra Türkçe kursuna gidiyorum. Sabahları otelde çalışıyorum. Konyaaltı’nda güzel bir daire kiraladım. Dairem denize, otobüs durağına, markete ve restorana yakın. Burada sıcakkanlı arkadaşlarım var. Onlar bana Türkçe öğretiyorlar ve yardım ediyorlar. Bunun için burada hayatım çok güzel ve kolay, ama ailemi ve kedim Mila’yı çok özledim.",
+        part2A: [
+          { q: "O Fransa’da nerede çalışıyor?", ans: "O Paris’te bir otelde çalışıyor." },
+          { q: "O Antalya’ya ne zaman geldi?", ans: "O iki hafta önce Antalya’ya geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", ans: "Oteldeki Türk turistlere yardım etmek istiyor. (Çünkü Türkçe bilmiyor ve onlar bazen İngilizce ve Fransızca konuşmuyorlar.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", ans: "Hayır, onun hayatı burada zor değil / çok güzel ve kolay; çünkü sıcakkanlı arkadaşları var, ona Türkçe öğretiyorlar ve yardım ediyorlar." }
+        ],
+        part2B: [
+          { num: 5, text: "Lucas sabahları Türkçe kursuna gidiyor.", ans: "Y", note: "Öğleden sonra kursa gidiyor." },
+          { num: 6, text: "Lucas’ın dairesi denize yakın.", ans: "D", note: "" },
+          { num: 7, text: "Lucas Paris’te bir hastanede çalışıyor.", ans: "Y", note: "Bir otelde çalışıyor." },
+          { num: 8, text: "Lucas’ın arkadaşları ona yardım ediyorlar.", ans: "D", note: "" }
+        ]
+      },
+      {
+        id: 4,
+        label: "النموذج 4",
+        pair: "Can & Sofia",
+        headerTitle: "ÖRNEK FİNAL SINAVI 4 (A1 SEVİYESİ)",
+        part1A: [
+          { q: "Saat kaçta spor yapıyorsun? (06.30)", ans: "Saat altı buçukta spor yapıyorum." },
+          { q: "Bu okula ne zaman başladın?", ans: "Geçen yıl / ekim ayında bu okula başladım. (İجابة شخصية)" },
+          { q: "En sevdiğin ders hangisi?", ans: "En sevdiğim ders Türkçe / Matematik. (İجابة شخصية)" },
+          { q: "Hafta sonu ne yapmak istiyorsun?", ans: "Hafta sonu evde dinlenmek istiyorum. (İجابة شخصية)" },
+          { q: "Saat kaç? (19.45)", ans: "Saat sekize çeyrek var (veya: yirmiye çeyrek var)." },
+          { q: "Saat kaç? (11.15)", ans: "Saat on biri çeyrek geçiyor." },
+          { q: "Geçen salı evde miydin?", ans: "Evet, geçen salı evdeydim. / Hayır, geçen salı evde değildim." },
+          { q: "Geçen hafta sonu ne yaptın?", ans: "Geçen hafta sonu ailemi ziyaret ettim. (İجابة شخصية)" },
+          { q: "Geçen bayramda nereye gittin?", ans: "Geçen bayramda memleketime / Ankara’ya gittim. (İجابة شخصية)" },
+          { q: "Saat kaçta işten çıkıyorsun? (18.20)", ans: "Saat altı yirmide (veya: altıyı yirmi geçe) işten çıkıyorum." }
+        ],
+        part1BText: "Benim ad[1] Can. Ben üniversite[2] öğrenciyim. Benim anne[3] mimar ve baba[4] şoför. Bizim ev[5] Eskişehir’[6]. Bir ağabey[7] var. Onun ev[8] Bursa’[9]. Bizim ev[10] gar[11] çok yakın. Ben her cuma ev[12] çıkıyorum ve tren[13] biniyorum. Yolculuk[14] sonra müze[15] gidiyorum. Ben o müze[16] çok seviyorum. Pazar akşamı saat yedi buçuk[17] eve dönüyorum.",
+        part1BAns: {
+          1: ["ım"], 2: ["de"], 3: ["m"], 4: ["m"], 5: ["imiz"], 6: ["de"],
+          7: ["im"], 8: ["i"], 9: ["da"], 10: ["imiz"], 11: ["a"], 12: ["den", "imizden"],
+          13: ["e"], 14: ["tan"], 15: ["ye"], 16: ["yi"], 17: ["ta"]
+        },
+        readingTitle: "SOFIA",
+        readingPassage: "Benim adım Sofia. İtalyanım. Roma’da bir mağazada çalışıyorum. Ben tasarımcıyım. Mağazadan dört ay izin aldım ve üç hafta önce Eskişehir’e geldim. Roma’da çok Türk arkadaşım var, ama ben onların dilini konuşmuyorum. Türk kültürünü tanımak ve onlarla konuşmak istiyorum, ama Türkçe bilmiyorum. Bu yüzden burada her sabah Türkçe kursuna gidiyorum. Öğleden sonra küçük bir kafede çalışıyorum. Tepebaşı’nda bir oda kiraladım. Evim üniversiteye, parka, marketlere ve tramvaya yakın. Burada öğrenciler çok iyi ve kibar. Onlar bana her zaman yardım ediyorlar. Bunun için burada hayatım çok eğlenceli, ama ailemi ve İtalyan yemeklerini çok özledim.",
+        part2A: [
+          { q: "O İtalya’da nerede çalışıyor?", ans: "O Roma’da bir mağazada çalışıyor." },
+          { q: "O Eskişehir’e ne zaman geldi?", ans: "O üç hafta önce Eskişehir’e geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", ans: "Türk kültürünü tanımak ve Türk arkadaşlarıyla konuşmak istiyor. (Çünkü Türkçe bilmiyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", ans: "Hayır, onun hayatı burada zor değil / çok eğlenceli; çünkü öğrenciler çok iyi ve ona her zaman yardım ediyorlar." }
+        ],
+        part2B: [
+          { num: 5, text: "Sofia Eskişehir’de bir hastanede çalışıyor.", ans: "Y", note: "Küçük bir kafede çalışıyor." },
+          { num: 6, text: "Sofia’nın evi tramvaya yakın.", ans: "D", note: "" },
+          { num: 7, text: "Sofia öğleden sonra Türkçe kursuna gidiyor.", ans: "Y", note: "Her sabah Türkçe kursuna gidiyor." },
+          { num: 8, text: "Sofia İtalyan yemeklerini ve ailesini çok özledi.", ans: "D", note: "" }
+        ]
+      },
+      {
+        id: 5,
+        label: "النموذج 5",
+        pair: "Deniz & Omar",
+        headerTitle: "ÖRNEK FİNAL SINAVI 5 (A1 SEVİYESİ)",
+        part1A: [
+          { q: "Saat kaçta müzik dinliyorsun? (20.30)", ans: "Saat sekiz buçukta (veya: yirmi buçukta) müzik dinliyorum." },
+          { q: "Bu şehre ne zaman taşındın?", ans: "İki yıl önce / geçen yaz bu şehre taşındım. (İجابة شخصية)" },
+          { q: "En sevdiğin içecek hangisi?", ans: "En sevdiğim içecek Türk çayı / kahve. (İجابة شخصية)" },
+          { q: "Dersten sonra ne yapmak istiyorsun?", ans: "Dersten sonra eve gidip dinlenmek / uyumak istiyorum. (İجابة شخصية)" },
+          { q: "Saat kaç? (15.45)", ans: "Saat dörde çeyrek var (veya: on altıya çeyrek var)." },
+          { q: "Saat kaç? (10.15)", ans: "Saat onu çeyrek geçiyor." },
+          { q: "Dün öğleden sonra kütüphanede miydin?", ans: "Evet, dün öğleden sonra kütüphanedeydim. / Hayır, kütüphanede değildim." },
+          { q: "Geçen pazar ne yaptın?", ans: "Geçen pazar parkta yürüyüş yaptım. (İجابة شخصية)" },
+          { q: "Geçen ay tatile nereye gittin?", ans: "Geçen ay tatile Bodrum’a gittim. (İجابة شخصية)" },
+          { q: "Saat kaçta otobüse biniyorsun? (07.40)", ans: "Saat yedi kırkta (veya: sekize yirmi kala) otobüse biniyorum." }
+        ],
+        part1BText: "Benim ad[1] Deniz. Ben fakülte[2] okuyorum. Benim anne[3] ressam ve baba[4] bankacı. Bizim ev[5] Trabzon’[6]. İki erkek kardeş[7] var. Onların lise[8] ev[9] uzak değil. Benim oda[10] çok aydınlık. Sabahları ev[11] çıkıyorum ve taksi[12] biniyorum. Öğle[13] sonra kütüphane[14] gidiyorum. Ben bu ders[15] çok seviyorum. Kütüphane[16] arkadaşlarımla oturuyoruz. Saat dokuz buçuk[17] eve dönüyorum.",
+        part1BAns: {
+          1: ["ım"], 2: ["de"], 3: ["m"], 4: ["m"], 5: ["imiz"], 6: ["da"],
+          7: ["im"], 8: ["si", "leri"], 9: ["e", "imize"], 10: ["m"], 11: ["den", "imizden"],
+          12: ["ye"], 13: ["den"], 14: ["ye"], 15: ["i"], 16: ["de"], 17: ["ta"]
+        },
+        readingTitle: "OMAR",
+        readingPassage: "Benim adım Omar. Mısırlıyım. Kahire’de bir bankada çalışıyorum. Ben muhasebeciyim. Bankadan üç ay izin aldım ve beş hafta önce Konya’ya geldim. Kahire’de çok Türk turist ve iş insanı var. Ben onlarla Türkçe konuşmak istiyorum, ama Türkçe bilmiyorum. Bu yüzden burada hafta içi sabahları Türkçe kursuna gidiyorum. Öğleden sonra bir ofiste çalışıyorum. Selçuklu’da küçük bir ev kiraladım. Evim camiye, kütüphaneye, markete ve otobüs durağına yakın. Konya’da komşularım çok iyi. Onlar bana yemek veriyorlar ve her zaman yardım ediyorlar. Bunun için burada hayatım hiç zor değil, ama ailemi ve Mısır’ı çok özledim.",
+        part2A: [
+          { q: "O Mısır’da nerede çalışıyor?", ans: "O Kahire’de bir bankada çalışıyor." },
+          { q: "O Konya’ya ne zaman geldi?", ans: "O beş hafta önce Konya’ya geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", ans: "Türk turistler ve iş insanlarıyla Türkçe konuşmak istiyor. (Çünkü Türkçe bilmiyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", ans: "Hayır, onun hayatı burada hiç zor değil; çünkü komşuları çok iyi, ona yemek veriyorlar ve her zaman yardım ediyorlar." }
+        ],
+        part2B: [
+          { num: 5, text: "Omar’ın evi kütüphaneye uzak.", ans: "Y", note: "Kütüphaneye yakın." },
+          { num: 6, text: "Omar Kahire’de bir bankada çalışıyor.", ans: "D", note: "" },
+          { num: 7, text: "Omar hafta sonları Türkçe kursuna gidiyor.", ans: "Y", note: "Hafta içi sabahları." },
+          { num: 8, text: "Omar’ın komşuları ona yardım ediyorlar.", ans: "D", note: "" }
+        ]
+      },
+      {
+        id: 6,
+        label: "النموذج 6",
+        pair: "Aylin & Anna",
+        headerTitle: "ÖRNEK FİNAL SINAVI 6 (A1 SEVİYESİ)",
+        part1A: [
+          { q: "Saat kaçta kitap okuyorsun? (21.30)", ans: "Saat dokuz buçukta (veya: yirmi bir buçukta) kitap okuyorum." },
+          { q: "İstanbul’a ilk ne zaman geldin?", ans: "Geçen yıl / iki yıl önce İstanbul’a geldim. (İجابة شخصية)" },
+          { q: "En sevdiğin meyve hangisi?", ans: "En sevdiğim meyve çilek / elma. (İجابة شخصية)" },
+          { q: "Yarın akşam ne yapmak istiyorsun?", ans: "Yarın akşam dışarıda yemek yemek istiyorum. (İجابة شخصية)" },
+          { q: "Saat kaç? (08.45)", ans: "Saat dokuza çeyrek var." },
+          { q: "Saat kaç? (17.15)", ans: "Saat beşi çeyrek geçiyor (veya: on yediyi çeyrek geçiyor)." },
+          { q: "Dün akşam evde miydin?", ans: "Evet, dün akşam evdeydim. / Hayır, dün akşam evde değildim." },
+          { q: "Dün öğleden sonra ne yaptın?", ans: "Dün öğleden sonra alışveriş merkezine gittim. (İجابة شخصية)" },
+          { q: "Geçen yıl tatilde nereye gittin?", ans: "Geçen yıl tatilde Kapadokya’ya gittim. (İجابة شخصية)" },
+          { q: "Saat kaçta derse başlıyorsun? (09.20)", ans: "Saat dokuz yirmide (veya: dokuzu yirmi geçe) derse başlıyorum." }
+        ],
+        part1BText: "Benim ad[1] Aylin. Ben ortaokul[2] çalışıyorum. Benim anne[3] eczacı ve baba[4] mühendis. Bizim ev[5] Adana’[6]. Üç abla[7] var. Onların ev[8] Mersin’[9]. Bizim bahçe[10] okul[11] çok yakın. Hafta sonu ev[12] erken çıkıyoruz ve araba[13] biniyoruz. Kahvaltı[14] sonra park[15] gidiyoruz. Ben Adana’[16] çok seviyorum. Saat üç buçuk[17] eve dönüyoruz.",
+        part1BAns: {
+          1: ["ım"], 2: ["da"], 3: ["m"], 4: ["m"], 5: ["imiz"], 6: ["da"],
+          7: ["m"], 8: ["i", "leri"], 9: ["de"], 10: ["miz"], 11: ["a"], 12: ["den", "imizden"],
+          13: ["ya"], 14: ["dan"], 15: ["a"], 16: ["yı"], 17: ["ta"]
+        },
+        readingTitle: "ANNA",
+        readingPassage: "Benim adım Anna. Rusum. Moskova’da bir üniversitede çalışıyorum. Ben öğretmenim. Üniversiteden altı ay izin aldım ve bir ay önce Samsun’a geldim. Moskova’da çok Türk öğrenci var, ama ben Türkçe anlamıyorum. Öğrencilerle konuşmak ve Türk kitapları okumak istiyorum, ama Türkçe bilmiyorum. Bu yüzden şimdi sabahları Türkçe kursuna gidiyorum. Öğleden sonra kütüphanede çalışıyorum. Atakum’da küçük bir ev kiraladım. Evim sahile, tramvaya, marketlere ve kafelere yakın. Burada arkadaşlarım çok iyi. Onlar bana her zaman yardım ediyorlar. Bunun için burada hayatım çok rahat, ama ailemi ve köpeğimi çok özledim.",
+        part2A: [
+          { q: "O Rusya’da nerede çalışıyor?", ans: "O Moskova’da bir üniversitede çalışıyor." },
+          { q: "O Samsun’a ne zaman geldi?", ans: "O bir ay önce Samsun’a geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", ans: "Öğrencilerle konuşmak ve Türk kitapları okumak istiyor. (Çünkü Türkçe bilmiyor ve anlamıyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", ans: "Hayır, onun hayatı burada zor değil / çok rahat; çünkü arkadaşları çok iyi ve ona her zaman yardım ediyorlar." }
+        ],
+        part2B: [
+          { num: 5, text: "Anna’nın evi sahile yakın.", ans: "D", note: "" },
+          { num: 6, text: "Anna akşamları Türkçe kursuna gidiyor.", ans: "Y", note: "Sabahları kursa gidiyor." },
+          { num: 7, text: "Anna Moskova’da bir üniversitede öğretmen.", ans: "D", note: "" },
+          { num: 8, text: "Anna ailesini ve köpeğini özlemedi.", ans: "Y", note: "Ailesini ve köpeğini çok özledi." }
         ]
       }
-    };
+    ];
 
     // =========================================================================
-    // 2. STATE & HELPERS
+    // 2. STATE & STORAGE
     // =========================================================================
-    let currentExam = 1;
-    let lastFocusedInput = null;
+    const STORE_KEY = "afya101_6models_v1";
+    let currentModelId = 1;
+    let lastFocused = null;
     let timerSeconds = 3600;
-    let timerInterval = null;
+    let timerHandle = null;
 
-    const STORAGE_KEY_PREFIX = "afya101_exam_state_";
-
-    function createEmptyState() {
+    function blankModelState() {
       return {
-        student: { name: "", no: "", faculty: "", dept: "" },
+        header: { name: "", no: "", faculty: "", dept: "" },
         part1A: {},
         part1AScore: {},
         part1B: {},
@@ -528,113 +1743,123 @@
       };
     }
 
-    function loadState(examId) {
+    function loadAll() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + examId);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return Object.assign(createEmptyState(), parsed);
-        }
-      } catch (e) {
-        console.warn("localStorage read error", e);
-      }
-      return createEmptyState();
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { activeId: 1, models: {} };
     }
 
-    function saveState(examId, state) {
+    function saveAll() {
       try {
-        localStorage.setItem(STORAGE_KEY_PREFIX + examId, JSON.stringify(state));
-      } catch (e) {
-        console.warn("localStorage write error", e);
-      }
+        localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      } catch (e) {}
     }
 
-    let state = loadState(1);
+    let store = loadAll();
+    currentModelId = store.activeId || 1;
 
-    // Accurate Turkish normalization (İ->i, I->ı, strips apostrophes and extra whitespace)
-    function normalizeTr(str) {
+    function getModelState(id) {
+      if (!store.models[id]) store.models[id] = blankModelState();
+      return store.models[id];
+    }
+
+    function normTr(str) {
       return (str || "")
-        .toLocaleLowerCase("tr-TR")
+        .replace(/^[-'\s’`]+/, "")
+        .replace(/['’`\s]+$/g, "")
         .replace(/['’`]/g, "")
-        .replace(/\s+/g, " ")
+        .toLocaleLowerCase("tr-TR")
         .trim();
     }
 
-    function showToast(msg, type = "info") {
-      const banner = document.getElementById("toast-banner");
-      banner.className = "no-print mb-4 rounded-xl px-4 py-3 text-sm font-semibold shadow-sm border transition-all";
-      if (type === "success") {
-        banner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
-      } else if (type === "warning") {
-        banner.classList.add("bg-amber-50", "border-amber-200", "text-amber-800");
-      } else {
-        banner.classList.add("bg-blue-50", "border-blue-200", "text-navy");
-      }
-      banner.textContent = msg;
-      banner.classList.remove("hidden");
-      setTimeout(() => banner.classList.add("hidden"), 4000);
+    function hasAnyInput(st) {
+      return (
+        Object.values(st.part1A).some(v => (v || "").trim() !== "") ||
+        Object.values(st.part1B).some(v => (v || "").trim() !== "") ||
+        Object.values(st.part2A).some(v => (v || "").trim() !== "") ||
+        Object.keys(st.part2B).length > 0
+      );
     }
 
-    // Track last focused input for Turkish keyboard
+    function computeScores(model, st) {
+      let s1A = 0;
+      model.part1A.forEach((_, i) => { s1A += Number(st.part1AScore[i] || 0); });
+      let s1B = 0;
+      Object.keys(model.part1BAns).forEach(k => {
+        const user = normTr(st.part1B[k]);
+        const ok = user !== "" && model.part1BAns[k].some(a => normTr(a) === user);
+        if (ok) s1B += 2;
+      });
+      let s2A = 0;
+      model.part2A.forEach((_, i) => { s2A += Number(st.part2AScore[i] || 0); });
+      let s2B = 0;
+      model.part2B.forEach((item, i) => { if (st.part2B[i] === item.ans) s2B += 1; });
+      const total = s1A + s1B + s2A + s2B;
+      return { s1A, s1B, s2A, s2B, total };
+    }
+
+    function showToast(msg, type = "info") {
+      const el = document.getElementById("toast");
+      el.className = "toast show no-print" + (type === "success" ? " success" : type === "warning" ? " warning" : "");
+      el.textContent = msg;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.classList.remove("show"); }, 3800);
+    }
+
+    // Track focused input for Turkish keyboard
     document.addEventListener("focusin", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
-        lastFocusedInput = e.target;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+        lastFocused = e.target;
       }
     });
 
-    function insertChar(ch) {
-      if (!lastFocusedInput) {
-        showToast("اختر أي حقل كتابة أولاً لإضافة الحرف التركي.", "warning");
+    function insertTrChar(ch) {
+      if (!lastFocused) {
+        showToast("اضغط داخل أي حقل كتابة أولاً لإدراج الحرف التركي.", "warning");
         return;
       }
-      const el = lastFocusedInput;
+      const el = lastFocused;
       const start = el.selectionStart ?? el.value.length;
       const end = el.selectionEnd ?? el.value.length;
-      const before = el.value.substring(0, start);
-      const after = el.value.substring(end);
-      el.value = before + ch + after;
-      const newPos = start + ch.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      const pos = start + ch.length;
       el.focus();
-      el.setSelectionRange(newPos, newPos);
+      el.setSelectionRange(pos, pos);
       el.dispatchEvent(new Event("input", { bubbles: true }));
     }
 
     // =========================================================================
     // 3. TIMER
     // =========================================================================
-    function updateTimerDisplay() {
-      const mins = Math.floor(timerSeconds / 60);
-      const secs = timerSeconds % 60;
-      const display = document.getElementById("timer-display");
-      const box = document.getElementById("timer-box");
-      display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-
-      if (timerSeconds <= 300) {
-        box.classList.remove("bg-white/10", "border-white/20");
-        box.classList.add("bg-rose-600/80", "border-rose-300");
-      } else {
-        box.classList.add("bg-white/10", "border-white/20");
-        box.classList.remove("bg-rose-600/80", "border-rose-300");
-      }
+    function renderTimer() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById("timerDisplay").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const box = document.getElementById("timerBox");
+      box.classList.remove("timer-warn", "timer-danger");
+      if (timerSeconds <= 120) box.classList.add("timer-danger");
+      else if (timerSeconds <= 600) box.classList.add("timer-warn");
     }
 
     function toggleTimer() {
-      const btn = document.getElementById("timer-toggle-btn");
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
         btn.textContent = "تشغيل";
       } else {
         if (timerSeconds <= 0) timerSeconds = 3600;
-        timerInterval = setInterval(() => {
+        timerHandle = setInterval(() => {
           if (timerSeconds > 0) {
             timerSeconds--;
-            updateTimerDisplay();
+            renderTimer();
           } else {
-            clearInterval(timerInterval);
-            timerInterval = null;
+            clearInterval(timerHandle);
+            timerHandle = null;
             btn.textContent = "تشغيل";
-            showToast("انتهى وقت الامتحان (60 دقيقة)! يمكنك الآن الضغط على تصحيح الامتحان.", "warning");
+            showToast("انتهى وقت الامتحان (60 دقيقة)!", "warning");
           }
         }, 1000);
         btn.textContent = "إيقاف";
@@ -642,375 +1867,321 @@
     }
 
     function resetTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
       }
       timerSeconds = 3600;
-      document.getElementById("timer-toggle-btn").textContent = "تشغيل";
-      updateTimerDisplay();
-    }
-
-    // =========================================================================
-    // 4. RENDERING
-    // =========================================================================
-    function switchExam(examId) {
-      currentExam = examId;
-      state = loadState(examId);
-
-      const tab1 = document.getElementById("tab-exam1");
-      const tab2 = document.getElementById("tab-exam2");
-      if (examId === 1) {
-        tab1.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-sm";
-        tab2.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white";
-      } else {
-        tab2.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-sm";
-        tab1.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white";
-      }
-
-      closeResetModal();
-      renderExam();
+      document.getElementById("timerToggleBtn").textContent = "تشغيل";
+      renderTimer();
     }
 
     function toggleCheatSheet() {
-      document.getElementById("cheat-sheet").classList.toggle("hidden");
+      document.getElementById("cheatSheet").classList.toggle("open");
     }
 
-    function saveStudentInfo() {
-      state.student = {
-        name: document.getElementById("student-name").value,
-        no: document.getElementById("student-no").value,
-        faculty: document.getElementById("student-faculty").value,
-        dept: document.getElementById("student-dept").value
-      };
-      saveState(currentExam, state);
+    // =========================================================================
+    // 4. NAVIGATION & RENDERING
+    // =========================================================================
+    function switchModel(id) {
+      currentModelId = id;
+      store.activeId = id;
+      saveAll();
+      hideResetConfirm();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pickRandomModel() {
+      const uncompleted = MODELS.filter(m => !getModelState(m.id).graded);
+      const pool = uncompleted.length ? uncompleted : MODELS;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      switchModel(pick.id);
+      showToast(`تم اختيار ${pick.label} (${pick.pair}) عشوائياً.`, "info");
+    }
+
+    function renderTabsAndSummary() {
+      const tabsEl = document.getElementById("modelTabs");
+      const tbody = document.getElementById("summaryTableBody");
+      tabsEl.innerHTML = "";
+      tbody.innerHTML = "";
+
+      let completedCount = 0;
+      let scoreSum = 0;
+
+      MODELS.forEach(m => {
+        const st = getModelState(m.id);
+        const scores = computeScores(m, st);
+        const inProg = !st.graded && hasAnyInput(st);
+        if (st.graded) {
+          completedCount++;
+          scoreSum += scores.total;
+        }
+
+        let badgeText = "لم يبدأ";
+        let badgeCls = "tab-badge";
+        if (st.graded) {
+          badgeText = `${scores.total}/80`;
+          badgeCls = "tab-badge graded";
+        } else if (inProg) {
+          badgeText = "قيد الحل";
+          badgeCls = "tab-badge inprog";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "model-tab" + (m.id === currentModelId ? " active" : "");
+        btn.onclick = () => switchModel(m.id);
+        btn.innerHTML = `
+          <span class="tab-title">${m.label}</span>
+          <span class="tab-sub">${m.pair}</span>
+          <span class="${badgeCls}">${badgeText}</span>
+        `;
+        tabsEl.appendChild(btn);
+
+        let statusHtml = `<span class="status-chip status-none">لم يبدأ</span>`;
+        if (st.graded) statusHtml = `<span class="status-chip status-done">تم التصحيح</span>`;
+        else if (inProg) statusHtml = `<span class="status-chip status-prog">قيد الحل</span>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${m.label}</strong></td>
+          <td style="font-family:'Inter',sans-serif; direction:ltr; text-align:right;">${m.pair}</td>
+          <td>${statusHtml}</td>
+          <td><strong dir="ltr">${st.graded ? scores.total + " / 80" : "--"}</strong></td>
+          <td><button type="button" class="btn-secondary" style="padding:4px 10px; font-size:0.74rem;" onclick="switchModel(${m.id})">فتح</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const avg = completedCount ? Math.round(scoreSum / completedCount) : 0;
+      document.getElementById("overallProgressText").textContent = completedCount
+        ? `${completedCount}/6 (متوسط ${avg})`
+        : "0/6";
+    }
+
+    function escapeAttr(s) {
+      return (s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     }
 
     function renderExam() {
-      const data = EXAMS[currentExam];
+      const m = MODELS.find(x => x.id === currentModelId);
+      const st = getModelState(m.id);
 
-      // Student info
-      document.getElementById("student-name").value = state.student.name || "";
-      document.getElementById("student-no").value = state.student.no || "";
-      document.getElementById("student-faculty").value = state.student.faculty || "";
-      document.getElementById("student-dept").value = state.student.dept || "";
+      document.getElementById("stuName").value = st.header.name || "";
+      document.getElementById("stuNo").value = st.header.no || "";
+      document.getElementById("stuFaculty").value = st.header.faculty || "";
+      document.getElementById("stuDept").value = st.header.dept || "";
+      document.getElementById("examHeaderTitle").textContent = m.headerTitle;
 
-      // Header subtitle
-      document.getElementById("exam-header-subtitle").textContent = data.subtitle;
+      const showModels = st.graded || st.showKey;
 
-      // Render Part 1A
-      const p1a = document.getElementById("part-1a-container");
-      p1a.innerHTML = "";
-      data.part1A.forEach((item, idx) => {
-        const val = state.part1A[idx] || "";
-        const selfScore = state.part1AScore[idx];
-        const showModel = state.graded || state.showKey;
-
-        const row = document.createElement("div");
-        row.className = "bg-slate-50/60 border border-slate-200 rounded-xl p-3.5";
-        row.innerHTML = `
-          <div class="flex items-start gap-2.5 mb-2">
-            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-navy/10 text-navy text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-            <p class="text-sm sm:text-[15px] font-semibold text-slate-900">${item.q}</p>
-          </div>
-          <input
-            type="text"
-            value="${val.replace(/"/g, "&quot;")}"
-            oninput="updatePart1A(${idx}, this.value)"
-            placeholder="Cevabınızı buraya yazınız..."
-            class="w-full border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 rounded-lg px-3 py-2 text-sm bg-white outline-none transition"
-          />
-          <div class="mt-2.5 ${showModel ? "" : "hidden"} rounded-lg bg-emerald-50/80 border border-emerald-200 p-3 text-xs sm:text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-bold text-emerald-800">Model Cevap:</span>
-                <span class="text-slate-800 font-medium">${item.model}</span>
-                ${item.note ? `<p class="rtl-note text-[11px] text-slate-600 mt-1">💡 ${item.note}</p>` : ""}
-              </div>
-              <div class="no-print rtl-note flex items-center gap-1.5">
-                <span class="text-[11px] font-bold text-amber-800 ml-1">تقييمك:</span>
-                ${[0, 1.5, 3].map(pts => `
-                  <button
-                    type="button"
-                    onclick="setSelfScore('1A', ${idx}, ${pts})"
-                    class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${selfScore === pts ? 'bg-navy text-white border-navy' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
-                  >${pts}</button>
-                `).join("")}
+      // Part 1A
+      const c1A = document.getElementById("part1AContainer");
+      c1A.innerHTML = m.part1A.map((item, idx) => {
+        const val = st.part1A[idx] || "";
+        const sc = st.part1AScore[idx];
+        return `
+          <div class="q-card">
+            <div class="q-prompt">
+              <span class="q-num">${idx + 1}</span>
+              <span>${item.q}</span>
+            </div>
+            <textarea class="q-textarea" placeholder="Cevabınızı buraya yazınız..." oninput="update1A(${idx}, this.value)">${escapeAttr(val)}</textarea>
+            <div class="model-box ${showModels ? "show" : ""}">
+              <div><strong>Cevap Örneği:</strong> ${item.ans}</div>
+              <div class="self-assess no-print">
+                <button type="button" class="self-btn ${sc === 3 ? "active-3" : ""}" onclick="setScore('1A', ${idx}, 3)">صحيحة (3)</button>
+                <button type="button" class="self-btn ${sc === 1.5 ? "active-15" : ""}" onclick="setScore('1A', ${idx}, 1.5)">جزئية (1.5)</button>
+                <button type="button" class="self-btn ${sc === 0 ? "active-0" : ""}" onclick="setScore('1A', ${idx}, 0)">خطأ (0)</button>
               </div>
             </div>
           </div>
         `;
-        p1a.appendChild(row);
-      });
+      }).join("");
 
-      // Render Part 1B (inline blanks)
-      const p1b = document.getElementById("part-1b-container");
-      let html1B = data.part1BText.replace(/\[(\d+)\]/g, (_, numStr) => {
-        const num = Number(numStr);
-        const val = state.part1B[num] || "";
-        const ansObj = data.part1BAnswers[num];
-        let statusClass = "";
-        let badgeHtml = "";
-
-        if (state.graded) {
-          const userNorm = normalizeTr(val);
-          const isCorrect = userNorm !== "" && ansObj.accepted.some(a => normalizeTr(a) === userNorm);
-          statusClass = isCorrect ? "blank-correct" : "blank-wrong";
-          if (!isCorrect) {
-            badgeHtml = `<span class="no-print inline-block mx-0.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-sans text-xs font-bold border border-emerald-300">✓ ${ansObj.display}</span>`;
-          }
-        } else if (state.showKey) {
-          badgeHtml = `<span class="no-print inline-block mx-0.5 px-1.5 py-0.5 rounded bg-blue-100 text-navy font-sans text-xs font-bold border border-blue-200">${ansObj.display}</span>`;
+      // Part 1B
+      const c1B = document.getElementById("part1BContainer");
+      c1B.innerHTML = m.part1BText.replace(/\[(\d+)\]/g, (_, nStr) => {
+        const n = Number(nStr);
+        const val = st.part1B[n] || "";
+        const accepted = m.part1BAns[n];
+        let cls = "";
+        let badge = "";
+        if (st.graded) {
+          const ok = normTr(val) !== "" && accepted.some(a => normTr(a) === normTr(val));
+          cls = ok ? "correct" : "incorrect";
+          if (!ok) badge = `<span class="ans-pill no-print">✓ ${accepted.join(" / ")}</span>`;
+        } else if (st.showKey) {
+          badge = `<span class="ans-pill no-print">${accepted.join(" / ")}</span>`;
         }
-
-        return `<span class="inline-flex items-baseline gap-0.5 whitespace-nowrap">
-          <sup class="font-sans text-[10px] font-bold text-navy/70">(${num})</sup>
-          <input
-            type="text"
-            value="${val.replace(/"/g, "&quot;")}"
-            oninput="updatePart1B(${num}, this.value)"
-            placeholder="..."
-            class="blank-input ${statusClass} w-16 sm:w-20 text-center text-sm font-semibold px-1 py-0.5 rounded-t"
-          />
-          ${badgeHtml}
-        </span>`;
+        return `<span class="blank-wrap"><span class="blank-num">(${n})</span><input type="text" class="blank-input ${cls}" value="${escapeAttr(val)}" placeholder="..." oninput="update1B(${n}, this.value)" />${badge}</span>`;
       });
-      p1b.innerHTML = html1B;
 
-      // Render Reading Passage
-      document.getElementById("reading-title").textContent = data.readingTitle;
-      document.getElementById("reading-passage").textContent = data.readingPassage;
+      // Reading Passage
+      document.getElementById("readingTitle").textContent = m.readingTitle;
+      document.getElementById("readingPassage").textContent = m.readingPassage;
 
-      // Render Part 2A
-      const p2a = document.getElementById("part-2a-container");
-      p2a.innerHTML = "";
-      data.part2A.forEach((item, idx) => {
-        const val = state.part2A[idx] || "";
-        const selfScore = state.part2AScore[idx];
-        const showModel = state.graded || state.showKey;
-
-        const row = document.createElement("div");
-        row.className = "bg-slate-50/60 border border-slate-200 rounded-xl p-3.5";
-        row.innerHTML = `
-          <div class="flex items-start gap-2.5 mb-2">
-            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-navy/10 text-navy text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-            <p class="text-sm sm:text-[15px] font-semibold text-slate-900">${item.q}</p>
-          </div>
-          <input
-            type="text"
-            value="${val.replace(/"/g, "&quot;")}"
-            oninput="updatePart2A(${idx}, this.value)"
-            placeholder="Cevabınızı buraya yazınız..."
-            class="w-full border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 rounded-lg px-3 py-2 text-sm bg-white outline-none transition"
-          />
-          <div class="mt-2.5 ${showModel ? "" : "hidden"} rounded-lg bg-emerald-50/80 border border-emerald-200 p-3 text-xs sm:text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-bold text-emerald-800">Model Cevap:</span>
-                <span class="text-slate-800 font-medium">${item.model}</span>
-              </div>
-              <div class="no-print rtl-note flex items-center gap-1.5">
-                <span class="text-[11px] font-bold text-amber-800 ml-1">تقييمك:</span>
-                ${[0, 1.5, 3].map(pts => `
-                  <button
-                    type="button"
-                    onclick="setSelfScore('2A', ${idx}, ${pts})"
-                    class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${selfScore === pts ? 'bg-navy text-white border-navy' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
-                  >${pts}</button>
-                `).join("")}
+      // Part 2A
+      const c2A = document.getElementById("part2AContainer");
+      c2A.innerHTML = m.part2A.map((item, idx) => {
+        const val = st.part2A[idx] || "";
+        const sc = st.part2AScore[idx];
+        return `
+          <div class="q-card">
+            <div class="q-prompt">
+              <span class="q-num">${idx + 1}</span>
+              <span>${item.q}</span>
+            </div>
+            <textarea class="q-textarea" placeholder="Cevabınızı buraya yazınız..." oninput="update2A(${idx}, this.value)">${escapeAttr(val)}</textarea>
+            <div class="model-box ${showModels ? "show" : ""}">
+              <div><strong>Cevap Örneği:</strong> ${item.ans}</div>
+              <div class="self-assess no-print">
+                <button type="button" class="self-btn ${sc === 3 ? "active-3" : ""}" onclick="setScore('2A', ${idx}, 3)">صحيحة (3)</button>
+                <button type="button" class="self-btn ${sc === 1.5 ? "active-15" : ""}" onclick="setScore('2A', ${idx}, 1.5)">جزئية (1.5)</button>
+                <button type="button" class="self-btn ${sc === 0 ? "active-0" : ""}" onclick="setScore('2A', ${idx}, 0)">خطأ (0)</button>
               </div>
             </div>
           </div>
         `;
-        p2a.appendChild(row);
-      });
+      }).join("");
 
-      // Render Part 2B (T/F)
-      const p2b = document.getElementById("part-2b-container");
-      p2b.innerHTML = "";
-      data.part2B.forEach((item, idx) => {
-        const chosen = state.part2B[idx];
-        const isCorrect = state.graded && chosen === item.ans;
-        const isWrong = state.graded && chosen !== item.ans;
-
-        let rowBorder = "border-slate-200 bg-slate-50/60";
-        if (isCorrect) rowBorder = "border-emerald-300 bg-emerald-50/70";
-        if (isWrong) rowBorder = "border-rose-300 bg-rose-50/70";
-
-        const row = document.createElement("div");
-        row.className = `flex flex-wrap items-center justify-between gap-3 border rounded-xl px-4 py-3 ${rowBorder}`;
-        row.innerHTML = `
-          <div class="flex items-center gap-2.5 text-sm sm:text-[15px] font-medium text-slate-900">
-            <span class="font-bold text-navy">${item.num}.</span>
-            <span>${item.text}</span>
-            ${(state.graded || state.showKey) ? `<span class="text-xs font-bold px-2 py-0.5 rounded ${isWrong ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-blue-100 text-navy border border-blue-200'}">✓ ${item.ans === 'D' ? 'Doğru' : 'Yanlış'}</span>` : ""}
-          </div>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              onclick="selectTF(${idx}, 'D')"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === 'D' ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
-            >D (Doğru)</button>
-            <button
-              type="button"
-              onclick="selectTF(${idx}, 'Y')"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === 'Y' ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
-            >Y (Yanlış)</button>
+      // Part 2B
+      const c2B = document.getElementById("part2BContainer");
+      c2B.innerHTML = m.part2B.map((item, idx) => {
+        const chosen = st.part2B[idx];
+        const ok = st.graded && chosen === item.ans;
+        const bad = st.graded && chosen !== item.ans;
+        return `
+          <div class="tf-row ${ok ? "correct" : bad ? "incorrect" : ""}">
+            <div class="tf-text">
+              <strong>${item.num}.</strong> ${item.text}
+              ${showModels ? `<span class="ans-pill no-print">✓ ${item.ans === "D" ? "Doğru (D)" : "Yanlış (Y)"}</span>` : ""}
+              ${(bad && item.note) ? `<div class="tf-note no-print">ℹ ${item.note}</div>` : ""}
+            </div>
+            <div class="tf-btns">
+              <button type="button" class="tf-btn ${chosen === "D" ? "selected" : ""}" onclick="setTF(${idx}, 'D')">D (Doğru)</button>
+              <button type="button" class="tf-btn ${chosen === "Y" ? "selected" : ""}" onclick="setTF(${idx}, 'Y')">Y (Yanlış)</button>
+            </div>
           </div>
         `;
-        p2b.appendChild(row);
-      });
+      }).join("");
 
-      // Toggle Answer Key button text
-      document.getElementById("toggle-key-btn").textContent = state.showKey
-        ? "إخفاء نموذج الإجابة"
-        : "إظهار نموذج الإجابة الكامل";
+      document.getElementById("toggleKeyBtn").textContent = st.showKey ? "إخفاء نموذج الإجابة" : "إظهار نموذج الإجابة";
 
-      updateScoresUI();
-    }
+      // Results Dashboard
+      const dash = document.getElementById("resultsDashboard");
+      if (st.graded) {
+        const s = computeScores(m, st);
+        const pct = Math.round((s.total / 80) * 100);
+        dash.classList.add("show");
+        document.getElementById("totalScoreNum").textContent = s.total;
+        document.getElementById("totalScorePct").textContent = `${pct}%`;
+        document.getElementById("score1A").textContent = s.s1A;
+        document.getElementById("score1B").textContent = s.s1B;
+        document.getElementById("score2A").textContent = s.s2A;
+        document.getElementById("score2B").textContent = s.s2B;
+        document.getElementById("bar1A").style.width = `${(s.s1A / 30) * 100}%`;
+        document.getElementById("bar1B").style.width = `${(s.s1B / 34) * 100}%`;
+        document.getElementById("bar2A").style.width = `${(s.s2A / 12) * 100}%`;
+        document.getElementById("bar2B").style.width = `${(s.s2B / 4) * 100}%`;
 
-    // =========================================================================
-    // 5. INPUT HANDLERS & GRADING
-    // =========================================================================
-    function updatePart1A(idx, val) {
-      state.part1A[idx] = val;
-      saveState(currentExam, state);
-    }
-
-    function updatePart1B(num, val) {
-      state.part1B[num] = val;
-      saveState(currentExam, state);
-    }
-
-    function updatePart2A(idx, val) {
-      state.part2A[idx] = val;
-      saveState(currentExam, state);
-    }
-
-    function selectTF(idx, val) {
-      state.part2B[idx] = val;
-      saveState(currentExam, state);
-      renderExam();
-    }
-
-    function setSelfScore(section, idx, pts) {
-      if (section === "1A") {
-        state.part1AScore[idx] = pts;
+        const badge = document.getElementById("tierBadge");
+        if (pct >= 85) { badge.textContent = "ممتاز! (Mükemmel)"; badge.style.background = "var(--teal)"; }
+        else if (pct >= 70) { badge.textContent = "جيد جداً! (Çok İyi)"; badge.style.background = "var(--navy)"; }
+        else if (pct >= 50) { badge.textContent = "جيد (İyi)"; badge.style.background = "var(--amber)"; }
+        else { badge.textContent = "يحتاج مراجعة (Tekrar Etmelisin)"; badge.style.background = "var(--crimson)"; }
       } else {
-        state.part2AScore[idx] = pts;
+        dash.classList.remove("show");
       }
-      saveState(currentExam, state);
+    }
+
+    function renderAll() {
+      renderTabsAndSummary();
       renderExam();
+    }
+
+    // =========================================================================
+    // 5. INPUT HANDLERS
+    // =========================================================================
+    function saveHeader() {
+      const st = getModelState(currentModelId);
+      st.header = {
+        name: document.getElementById("stuName").value,
+        no: document.getElementById("stuNo").value,
+        faculty: document.getElementById("stuFaculty").value,
+        dept: document.getElementById("stuDept").value
+      };
+      saveAll();
+    }
+
+    function update1A(idx, val) {
+      getModelState(currentModelId).part1A[idx] = val;
+      saveAll();
+      renderTabsAndSummary();
+    }
+
+    function update1B(num, val) {
+      getModelState(currentModelId).part1B[num] = val;
+      saveAll();
+      renderTabsAndSummary();
+    }
+
+    function update2A(idx, val) {
+      getModelState(currentModelId).part2A[idx] = val;
+      saveAll();
+      renderTabsAndSummary();
+    }
+
+    function setTF(idx, val) {
+      getModelState(currentModelId).part2B[idx] = val;
+      saveAll();
+      renderAll();
+    }
+
+    function setScore(sec, idx, pts) {
+      const st = getModelState(currentModelId);
+      if (sec === "1A") st.part1AScore[idx] = pts;
+      else st.part2AScore[idx] = pts;
+      saveAll();
+      renderAll();
     }
 
     function gradeExam() {
-      const data = EXAMS[currentExam];
-      state.graded = true;
-
-      // Auto pre-score deterministic time questions in Part 1A
-      data.part1A.forEach((item, idx) => {
-        if (item.hint && state.part1AScore[idx] === undefined) {
-          const userNorm = normalizeTr(state.part1A[idx]);
-          const matched = item.hint.some(h => userNorm.includes(normalizeTr(h)));
-          state.part1AScore[idx] = matched ? 3 : 0;
-        }
-      });
-
-      saveState(currentExam, state);
-      renderExam();
-      showToast("تم تصحيح الأسئلة التلقائية وعرض نماذج الإجابة! قيّم إجاباتك المقالية لإكمال درجتك من 80.", "success");
-      document.getElementById("results-dashboard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const st = getModelState(currentModelId);
+      st.graded = true;
+      saveAll();
+      renderAll();
+      showToast("تم تصحيح الأسئلة التلقائية وعرض الإجابات النموذجية. قيّم الأسئلة المقالية لإكمال درجتك من 80.", "success");
+      document.getElementById("resultsDashboard").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function toggleAnswerKey() {
-      state.showKey = !state.showKey;
-      saveState(currentExam, state);
+      const st = getModelState(currentModelId);
+      st.showKey = !st.showKey;
+      saveAll();
       renderExam();
     }
 
-    function openResetModal() {
-      document.getElementById("reset-modal").classList.remove("hidden");
+    function showResetConfirm() {
+      document.getElementById("resetConfirm").classList.add("show");
     }
 
-    function closeResetModal() {
-      document.getElementById("reset-modal").classList.add("hidden");
+    function hideResetConfirm() {
+      document.getElementById("resetConfirm").classList.remove("show");
     }
 
-    function confirmResetExam() {
-      state = createEmptyState();
-      saveState(currentExam, state);
-      closeResetModal();
-      renderExam();
-      showToast("تم مسح إجابات هذا النموذج. يمكنك البدء من جديد!", "info");
+    function confirmReset() {
+      store.models[currentModelId] = blankModelState();
+      saveAll();
+      hideResetConfirm();
+      renderAll();
+      showToast("تمت إعادة تعيين هذا النموذج بنجاح.", "info");
     }
 
-    function updateScoresUI() {
-      const data = EXAMS[currentExam];
-
-      // 1A (30)
-      let score1A = 0;
-      data.part1A.forEach((_, idx) => {
-        score1A += Number(state.part1AScore[idx] || 0);
-      });
-
-      // 1B (34)
-      let score1B = 0;
-      Object.keys(data.part1BAnswers).forEach(num => {
-        const userNorm = normalizeTr(state.part1B[num]);
-        const ansObj = data.part1BAnswers[num];
-        if (userNorm !== "" && ansObj.accepted.some(a => normalizeTr(a) === userNorm)) {
-          score1B += 2;
-        }
-      });
-
-      // 2A (12)
-      let score2A = 0;
-      data.part2A.forEach((_, idx) => {
-        score2A += Number(state.part2AScore[idx] || 0);
-      });
-
-      // 2B (4)
-      let score2B = 0;
-      data.part2B.forEach((item, idx) => {
-        if (state.part2B[idx] === item.ans) score2B += 1;
-      });
-
-      const total = score1A + score1B + score2A + score2B;
-      const pct = Math.round((total / 80) * 100);
-
-      document.getElementById("header-score").textContent = state.graded ? total : "--";
-
-      const dash = document.getElementById("results-dashboard");
-      if (state.graded) {
-        dash.classList.remove("hidden");
-        document.getElementById("score-1a").textContent = score1A;
-        document.getElementById("score-1b").textContent = score1B;
-        document.getElementById("score-2a").textContent = score2A;
-        document.getElementById("score-2b").textContent = score2B;
-        document.getElementById("total-score-num").textContent = total;
-        document.getElementById("total-score-pct").textContent = `${pct}%`;
-        document.getElementById("total-score-bar").style.width = `${pct}%`;
-
-        const badge = document.getElementById("performance-badge");
-        if (pct >= 85) {
-          badge.textContent = "ممتاز! (Mükemmel)";
-          badge.className = "inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-emerald-600 text-white";
-        } else if (pct >= 65) {
-          badge.textContent = "جيد جداً! (Çok İyi)";
-          badge.className = "inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-navy text-white";
-        } else {
-          badge.textContent = "يحتاج مراجعة بسيطة (Tekrar Etmelisin)";
-          badge.className = "inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-amber-600 text-white";
-        }
-      } else {
-        dash.classList.add("hidden");
-      }
-    }
-
-    // Initialize on load
     window.addEventListener("DOMContentLoaded", () => {
-      updateTimerDisplay();
-      renderExam();
+      renderTimer();
+      renderAll();
     });
   </script>
 </body>
