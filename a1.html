@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان اللغة التركية التفاعلي (A1) - AFYA 101</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1e3a5f',
+            'navy-dark': '#152a45',
+            paper: '#f4f6f9'
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            exam: ['Inter', 'sans-serif'],
+            serifExam: ['Lora', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+    }
+    .exam-sheet {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      box-shadow: 0 10px 30px -10px rgba(30, 58, 95, 0.14);
+    }
+    .exam-serif {
+      font-family: 'Lora', serif;
+    }
+    .rtl-note {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+    }
+    .blank-input {
+      border-bottom: 2px dashed #64748b;
+      background-color: #f8fafc;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .blank-input:focus {
+      outline: none;
+      border-bottom: 2px solid #1e3a5f;
+      background-color: #eff6ff;
+    }
+    .blank-correct {
+      border-bottom: 2px solid #15803d !important;
+      background-color: #f0fdf4 !important;
+      color: #166534 !important;
+    }
+    .blank-wrong {
+      border-bottom: 2px solid #be123c !important;
+      background-color: #fff1f2 !important;
+      color: #9f1239 !important;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .exam-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0.5rem !important;
+        max-width: 100% !important;
+      }
+      .print-break {
+        page-break-inside: avoid;
+      }
+    }
+    /* Custom scrollbar for Turkish keyboard on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Top Control Bar (Sticky, Hidden on Print) -->
+  <header class="no-print sticky top-0 z-40 bg-navy text-white shadow-md border-b border-navy-dark">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center font-bold text-sm border border-white/20">
+          A1
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">امتحان اللغة التركية التفاعلي (A1)</h1>
+          <p class="text-[11px] text-slate-200 hidden sm:block">محاكي امتحان AFYA 101 — جامعة Yeditepe (80 درجة)</p>
+        </div>
+      </div>
+
+      <!-- Exam Switcher Tabs -->
+      <div class="flex items-center bg-navy-dark/80 p-1 rounded-xl border border-white/10">
+        <button id="tab-exam1" onclick="switchExam(1)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-sm">
+          النموذج الأول
+        </button>
+        <button id="tab-exam2" onclick="switchExam(2)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white">
+          النموذج الثاني
+        </button>
+      </div>
+
+      <!-- Timer, Score Pill, Print -->
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Timer -->
+        <div id="timer-box" class="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-mono">
+          <span id="timer-display" class="font-bold tracking-wider">60:00</span>
+          <button id="timer-toggle-btn" onclick="toggleTimer()" title="تشغيل / إيقاف المؤقت" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[11px] font-arabic font-semibold transition">
+            تشغيل
+          </button>
+          <button onclick="resetTimer()" title="إعادة ضبط الوقت" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/25 text-[11px] font-arabic transition">
+            ↺
+          </button>
+        </div>
+
+        <!-- Live Score Pill -->
+        <div id="live-score-pill" class="bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold">
+          الدرجة: <span id="header-score">--</span> / 80
+        </div>
+
+        <!-- Print Button -->
+        <button onclick="window.print()" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>🖨️</span>
+          <span class="hidden sm:inline">طباعة الامتحان</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating/Sticky Turkish Special Character Keyboard Helper -->
+    <div class="bg-slate-100 text-slate-800 border-t border-slate-200 px-3 sm:px-6 py-2">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-navy flex items-center gap-1.5">
+          <span>⌨️</span>
+          <span>اضغط على أي حرف تركي لإضافته مكان المؤشر:</span>
+        </span>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0" dir="ltr">
+          <button type="button" onmousedown="event.preventDefault(); insertChar('ç')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ç</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('ğ')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ğ</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('ı')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ı</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('İ')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">İ</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('ö')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ö</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('ş')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ş</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('ü')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">ü</button>
+          <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('Ç')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ç</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('Ğ')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ğ</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('Ö')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ö</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('Ş')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ş</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('Ü')" class="min-w-[34px] h-8 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">Ü</button>
+          <button type="button" onmousedown="event.preventDefault(); insertChar('’')" class="min-w-[34px] h-8 rounded-lg bg-amber-50 border border-amber-300 hover:bg-navy hover:text-white hover:border-navy text-sm font-bold shadow-sm transition">’</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 mt-6">
+    <!-- Toast / Inline notification -->
+    <div id="toast-banner" class="no-print hidden mb-4 rounded-xl px-4 py-3 text-sm font-semibold shadow-sm border transition-all"></div>
+
+    <!-- Official Exam Sheet Card -->
+    <article class="exam-sheet rounded-2xl border border-slate-200 p-5 sm:p-10">
+
+      <!-- Student Info Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs sm:text-sm font-semibold text-slate-700">
+        <div class="space-y-2.5">
+          <label class="flex items-center gap-2">
+            <span class="w-24 text-navy font-bold">AD-SOYAD:</span>
+            <input type="text" id="student-name" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Adınız Soyadınız" />
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-24 text-navy font-bold">NO:</span>
+            <input type="text" id="student-no" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Öğrenci No" />
+          </label>
+        </div>
+        <div class="space-y-2.5">
+          <label class="flex items-center gap-2">
+            <span class="w-24 text-navy font-bold">FAKÜLTE:</span>
+            <input type="text" id="student-faculty" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Fakülte Adı" />
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-24 text-navy font-bold">BÖLÜM:</span>
+            <input type="text" id="student-dept" oninput="saveStudentInfo()" class="flex-1 border-b border-slate-400 focus:border-navy focus:outline-none py-0.5 px-1 bg-transparent font-normal text-slate-900" placeholder="Bölüm Adı" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Centered Official Header Box -->
+      <div class="border-2 border-navy rounded-xl py-5 px-4 text-center mb-8 bg-slate-50/70">
+        <!-- Simple academic emblem -->
+        <div class="mx-auto mb-2 w-10 h-10 flex items-center justify-center rounded-full border-2 border-navy text-navy">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
+          </svg>
+        </div>
+        <h2 class="exam-serif text-base sm:text-lg font-bold tracking-wide text-navy">YEDİTEPE ÜNİVERSİTESİ</h2>
+        <p class="exam-serif text-sm font-semibold text-slate-800">EĞİTİM FAKÜLTESİ</p>
+        <p class="text-xs sm:text-sm font-bold text-slate-900 mt-1">AFYA 101 YABANCILAR İÇİN TÜRK DİLİ VE KÜLTÜRÜ 1</p>
+        <p id="exam-header-subtitle" class="text-xs sm:text-sm font-bold text-navy mt-0.5">ÖRNEK FİNAL SINAVI 1 (A1 SEVİYESİ)</p>
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1.5 tracking-wider">SÜRE: 60 DK / TOPLAM: 80 PUAN</p>
+      </div>
+
+      <!-- 1. BÖLÜM: GRAMER -->
+      <section class="mb-10">
+        <div class="flex items-center justify-between border-b-2 border-navy pb-1.5 mb-5">
+          <h3 class="text-base sm:text-lg font-bold text-navy">1. BÖLÜM: GRAMER</h3>
+          <span class="text-xs font-bold text-slate-500">64 Puan</span>
+        </div>
+
+        <!-- Section A -->
+        <div class="mb-9">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">A. Aşağıdaki sorulara cevap veriniz. (10X3P)</h4>
+            <span class="rtl-note text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
+              أسئلة مقالية — يُظهر نموذج الإجابة بعد التصحيح مع أزرار التقييم الذاتي
+            </span>
+          </div>
+          <div id="part-1a-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Section B -->
+        <div class="print-break">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+              B. Aşağıdaki boşluklarda uygun ekleri kullanınız. İyelik (Possessive) ve ad durum ekleri ile (-DA / -DAn / -A / -(y)I) tamamlayınız. (17X2P)
+            </h4>
+          </div>
+
+          <div class="rtl-note flex flex-wrap items-center justify-between gap-2 bg-blue-50/70 border border-blue-200 rounded-xl px-3.5 py-2.5 mb-4">
+            <p class="text-xs sm:text-sm text-navy font-semibold">
+              اكتب اللاحقة فقط داخل كل فراغ (مثال: <span dir="ltr" class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">ım</span> أو <span dir="ltr" class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">de</span> أو <span dir="ltr" class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">'ta</span>).
+            </p>
+            <button type="button" onclick="toggleCheatSheet()" class="no-print text-xs font-bold text-navy bg-white hover:bg-navy hover:text-white border border-navy/30 px-3 py-1 rounded-lg transition">
+              إظهار قائمة اللواحق المساعدة (-DA / -DAn / -A / -(y)I)
+            </button>
+          </div>
+
+          <!-- Optional Collapsible Cheat-sheet -->
+          <div id="cheat-sheet" class="no-print hidden rtl-note mb-5 bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm">
+            <h5 class="font-bold text-amber-900 mb-2">ملخص سريع لقواعد التوافق الصوتي (A1):</h5>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-amber-300 text-amber-900">
+                    <th class="py-1.5 px-2">اللاحقة</th>
+                    <th class="py-1.5 px-2">القاعدة</th>
+                    <th class="py-1.5 px-2">الأشكال</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-amber-200/70 text-slate-800">
+                  <tr>
+                    <td class="py-1.5 px-2 font-bold" dir="ltr">-DA (في / عند)</td>
+                    <td class="py-1.5 px-2">توافق ثنائي (a,ı,o,u → a / e,i,ö,ü → e) + قاعدة Fıstıkçı Şahap (d→t)</td>
+                    <td class="py-1.5 px-2 font-mono" dir="ltr">-da, -de, -ta, -te</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-2 font-bold" dir="ltr">-DAn (من)</td>
+                    <td class="py-1.5 px-2">نفس قاعدة التواجد -DA مع إضافة n</td>
+                    <td class="py-1.5 px-2 font-mono" dir="ltr">-dan, -den, -tan, -ten</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-2 font-bold" dir="ltr">-(y)A (إلى)</td>
+                    <td class="py-1.5 px-2">توافق ثنائي، ونضيف y للوقاية بعد الحرف الصوتي</td>
+                    <td class="py-1.5 px-2 font-mono" dir="ltr">-a, -e, -ya, -ye</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-2 font-bold" dir="ltr">-(y)I (المفعول به)</td>
+                    <td class="py-1.5 px-2">توافق رباعي (a,ı→ı / e,i→i / o,u→u / ö,ü→ü) + y للوقاية</td>
+                    <td class="py-1.5 px-2 font-mono" dir="ltr">-ı, -i, -u, -ü, -yı, -yi, -yu, -yü</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-2 font-bold" dir="ltr">İyelik (الملكية)</td>
+                    <td class="py-1.5 px-2">حسب الضمير: Ben, Biz, Onun/Onların</td>
+                    <td class="py-1.5 px-2 font-mono" dir="ltr">-(I)m, -(I)mIz, -(s)I</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Paragraph Container -->
+          <div id="part-1b-container" class="p-4 sm:p-6 bg-slate-50/70 border border-slate-200 rounded-xl text-[15px] sm:text-base leading-[2.4] text-slate-900 exam-serif"></div>
+        </div>
+      </section>
+
+      <!-- 2. BÖLÜM: OKUMA ANLAMA -->
+      <section class="mb-8 print-break">
+        <div class="flex items-center justify-between border-b-2 border-navy pb-1.5 mb-5">
+          <h3 class="text-base sm:text-lg font-bold text-navy">2. BÖLÜM: OKUMA ANLAMA</h3>
+          <span class="text-xs font-bold text-slate-500">16 Puan</span>
+        </div>
+
+        <!-- Reading Passage Card -->
+        <div class="mb-6 bg-slate-50 border border-slate-200 border-l-4 border-l-navy rounded-xl p-5 sm:p-6">
+          <h4 id="reading-title" class="exam-serif text-lg font-bold text-navy mb-2 tracking-wide"></h4>
+          <p id="reading-passage" class="exam-serif text-[15px] sm:text-base leading-relaxed text-slate-800"></p>
+        </div>
+
+        <!-- Reading Open Questions -->
+        <div class="mb-8">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Paragrafı okuyun ve sorulara cevap veriniz. (4X3 P)</h4>
+          <div id="part-2a-container" class="space-y-4"></div>
+        </div>
+
+        <!-- True / False Questions -->
+        <div class="print-break">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Doğru mu, yanlış mı? (4X1 P)</h4>
+          <div id="part-2b-container" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- Action Bar at bottom of Exam Paper -->
+      <div class="no-print rtl-note border-t-2 border-slate-200 pt-6 mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="gradeExam()" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <span>✅</span>
+          <span>تصحيح الامتحان وعرض الإجابات</span>
+        </button>
+        <button type="button" id="toggle-key-btn" onclick="toggleAnswerKey()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy border border-slate-300 font-bold text-sm transition">
+          إظهار نموذج الإجابة الكامل
+        </button>
+        <button type="button" onclick="openResetModal()" class="px-5 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition">
+          إعادة المحاولة / مسح الإجابات
+        </button>
+      </div>
+
+      <!-- Inline Reset Confirmation Modal (No native confirm/alert) -->
+      <div id="reset-modal" class="no-print rtl-note hidden mt-4 bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm font-bold text-rose-800">هل أنت متأكد من مسح جميع إجابات هذا النموذج؟</p>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="confirmResetExam()" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">نعم، امسح الإجابات</button>
+          <button type="button" onclick="closeResetModal()" class="px-4 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold transition">إلغاء</button>
+        </div>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="results-dashboard" class="no-print rtl-note hidden mt-8 bg-slate-50 border-2 border-navy/20 rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-right">
+            <span id="performance-badge" class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-navy text-white"></span>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-navy">ملخص النتيجة النهائية</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              يمكنك تعديل درجات الأسئلة المقالية (1.A و 2.A) باستخدام أزرار التقييم الذاتي أسفل كل سؤال، وستتحدث النتيجة تلقائيًا.
+            </p>
+          </div>
+          <div class="flex flex-col items-center bg-white border border-slate-200 rounded-2xl px-6 py-4 shadow-sm min-w-[170px]">
+            <div class="text-3xl font-extrabold text-navy"><span id="total-score-num">0</span><span class="text-lg text-slate-400 font-semibold"> / 80</span></div>
+            <div id="total-score-pct" class="text-sm font-bold text-emerald-700 mt-0.5">0%</div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-2">
+              <div id="total-score-bar" class="h-full bg-navy transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Breakdown -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-semibold">1. Bölüm A (أسئلة كتابية)</p>
+            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-1a">0</span> / 30</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-semibold">1. Bölüm B (اللواحق — تلقائي)</p>
+            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-1b">0</span> / 34</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-semibold">2. Bölüm A (أسئلة القراءة)</p>
+            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-2a">0</span> / 12</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-semibold">2. Bölüm B (Doğru / Yanlış — تلقائي)</p>
+            <p class="text-lg font-extrabold text-navy mt-1"><span id="score-2b">0</span> / 4</p>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. EXAM DATA (Exact content from prompt)
+    // =========================================================================
+    const EXAMS = {
+      1: {
+        subtitle: "ÖRNEK FİNAL SINAVI 1 (A1 SEVİYESİ)",
+        part1A: [
+          { q: "Saat kaçta kahvaltı yapıyorsun? (08.30)", model: "Saat sekiz buçukta kahvaltı yapıyorum.", hint: ["sekiz buçuk"], note: "" },
+          { q: "Ankara’ya ne zaman geldin?", model: "Ben 5 Eylül’de / geçen ay Ankara’ya geldim.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
+          { q: "En sevdiğin mevsim hangisi?", model: "En sevdiğim mevsim yaz.", hint: null, note: "إجابة شخصية (مثال: yaz, kış, ilkbahar, sonbahar)." },
+          { q: "Bu akşam ne yapmak istiyorsun?", model: "Bu akşam film izlemek istiyorum.", hint: null, note: "إجابة شخصية باستخدام قاعدة (-mak/-mek istiyorum)." },
+          { q: "Saat kaç? (14.45)", model: "Saat üçe çeyrek var.", hint: ["üçe çeyrek var", "on beşe çeyrek var"], note: "" },
+          { q: "Saat kaç? (09.15)", model: "Saat dokuzu çeyrek geçiyor.", hint: ["dokuzu çeyrek geçiyor"], note: "" },
+          { q: "Dün sabah okulda mıydın?", model: "Evet, dün sabah okuldaydım. / Hayır, dün sabah okulda değildim.", hint: null, note: "إجابة شخصية بـ Evet أو Hayır في الماضي." },
+          { q: "Dün akşam ne yaptın?", model: "Dün akşam ders çalıştım / kitap okudum.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
+          { q: "Geçen hafta sonu nereye gittin?", model: "Geçen hafta sonu parka / sinemaya gittim.", hint: null, note: "إجابة شخصية في الماضي مع لاحقة الاتجاه (-A)." },
+          { q: "Saat kaçta derse giriyorsun? (10.40)", model: "Saat on kırkta (veya: on bire yirmi kala) derse giriyorum.", hint: ["on kırk", "on bire yirmi"], note: "" }
+        ],
+        part1BText: "Benim ad[1] Zeynep. Ben üniversite[2] okuyorum. Benim anne[3] hemşire ve baba[4] mühendis. Bizim ev[5] Beşiktaş[6] . İki abla[7] ve bir erkek kardeş[8] var. Onlar aynı şirkette çalışıyor. Onların ofis[9] Şişli[10] . Biz her sabah ev[11] erken çıkıyoruz ve otobüs[12] biniyoruz. Biz bu mahalle[13] çok seviyoruz. Hafta sonları kahvaltı[14] sonra sahil[15] gidiyoruz. Geçen cumartesi arkadaşlarımla bir lokanta[16] oturduk ve çay içtik. Saat beş buçuk[17] eve döndük.",
+        part1BAnswers: {
+          1: { display: "ım", accepted: ["ım", "adım"] },
+          2: { display: "de", accepted: ["de", "üniversitede"] },
+          3: { display: "m", accepted: ["m", "annem"] },
+          4: { display: "m", accepted: ["m", "babam"] },
+          5: { display: "imiz", accepted: ["imiz", "evimiz"] },
+          6: { display: "'ta", accepted: ["ta", "beşiktaşta"] },
+          7: { display: "m", accepted: ["m", "ablam"] },
+          8: { display: "im", accepted: ["im", "kardeşim"] },
+          9: { display: "i", accepted: ["i", "leri", "ofisi", "ofisleri"] },
+          10: { display: "'de", accepted: ["de", "şişlide"] },
+          11: { display: "den", accepted: ["den", "imizden", "evden", "evimizden"] },
+          12: { display: "e", accepted: ["e", "otobüse"] },
+          13: { display: "yi", accepted: ["yi", "mahalleyi"] },
+          14: { display: "dan", accepted: ["dan", "kahvaltıdan"] },
+          15: { display: "e", accepted: ["e", "sahile"] },
+          16: { display: "da", accepted: ["da", "lokantada"] },
+          17: { display: "ta", accepted: ["ta", "buçukta"] }
+        },
+        readingTitle: "CARLOS",
+        readingPassage: "Benim adım Carlos. İspanyolum. Madrid’de bir restoranda çalışıyorum. Ben aşçıyım. Restorandan üç ay izin aldım ve bir ay önce İzmir’e geldim. Madrid’de çok turist var, ama Türk turistler de geliyor. Onlar Türkçe sorular soruyorlar, ama ben Türkçe anlamıyorum. Ben Türk yemeklerini öğrenmek ve turistlerle konuşmak istiyorum, ama Türkçe bilmiyorum. Bu yüzden burada sabahları Türkçe kursuna gidiyorum. Öğleden sonra bir Türk restoranında çalışıyorum. Alsancak’ta küçük bir ev kiraladım. Evim kursa, denize, marketlere ve kafelere yakın. Burada yeni arkadaşlarım var. Onlar bana her zaman yardım ediyorlar. Bunun için burada hayatım çok güzel, ama ailemi ve kedimi çok özledim.",
+        part2A: [
+          { q: "O İspanya’da nerede çalışıyor?", model: "O Madrid’de bir restoranda çalışıyor." },
+          { q: "O İzmir’e ne zaman geldi?", model: "O bir ay önce İzmir’e geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", model: "Türk yemeklerini öğrenmek ve turistlerle konuşmak istiyor. (Çünkü Türkçe bilmiyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", model: "Hayır, onun hayatı burada zor değil / çok güzel; çünkü yeni arkadaşları var ve onlar ona her zaman yardım ediyorlar." }
+        ],
+        part2B: [
+          { num: 5, text: "Onun evi denize uzak.", ans: "Y" },
+          { num: 6, text: "Carlos sabahları Türkçe kursuna gidiyor.", ans: "D" },
+          { num: 7, text: "Carlos Madrid’de Türkçe öğreniyor.", ans: "Y" },
+          { num: 8, text: "Carlos ailesini ve kedisini çok özledi.", ans: "D" }
+        ]
+      },
+      2: {
+        subtitle: "ÖRNEK FİNAL SINAVI 2 (A1 SEVİYESİ)",
+        part1A: [
+          { q: "Saat kaçta işe gidiyorsun? (09.30)", model: "Saat dokuz buçukta işe gidiyorum.", hint: ["dokuz buçuk"], note: "" },
+          { q: "Türkiye’ye ne zaman geldin?", model: "Ben geçen yıl / eylülde Türkiye’ye geldim.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
+          { q: "En sevdiğin renk hangisi?", model: "En sevdiğim renk mavi.", hint: null, note: "إجابة شخصية (مثال: mavi, kırmızı, siyah)." },
+          { q: "Yaz tatilinde ne yapmak istiyorsun?", model: "Yaz tatilinde denize gitmek / yüzmek istiyorum.", hint: null, note: "إجابة شخصية باستخدام قاعدة (-mak/-mek istiyorum)." },
+          { q: "Saat kaç? (16.45)", model: "Saat beşe çeyrek var.", hint: ["beşe çeyrek var", "on yediye çeyrek var"], note: "" },
+          { q: "Saat kaç? (07.15)", model: "Saat yediyi çeyrek geçiyor.", hint: ["yediyi çeyrek geçiyor"], note: "" },
+          { q: "Geçen pazar işte miydin?", model: "Evet, geçen pazar işteydim. / Hayır, geçen pazar işte değildim.", hint: null, note: "إجابة شخصية بـ Evet أو Hayır في الماضي." },
+          { q: "Geçen cuma ne yaptın?", model: "Geçen cuma arkadaşlarımla buluştum.", hint: null, note: "إجابة شخصية باستخدام الزمن الماضي (-DI)." },
+          { q: "Geçen yaz tatilde nereye gittin?", model: "Geçen yaz tatilde Antalya’ya gittim.", hint: null, note: "إجابة شخصية في الماضي مع لاحقة الاتجاه (-A)." },
+          { q: "Saat kaçta eve dönüyorsun? (17.20)", model: "Saat beş yirmide (veya: beşi yirmi geçe) eve dönüyorum.", hint: ["beş yirmi", "beşi yirmi", "on yedi yirmi"], note: "" }
+        ],
+        part1BText: "Benim ad[1] Emir. Ben lise[2] son sınıftayım. Benim anne[3] öğretmen ve baba[4] doktor. Bizim aile[5] Ankara[6] yaşıyor. Bir küçük kardeş[7] var. Onun okul[8] Çankaya[9] . Bizim ev[10] park[11] çok yakın. Her sabah ev[12] erken çıkıyorum ve metro[13] biniyorum. Ders[14] sonra kütüphane[15] gidiyorum. Ben o kütüphane[16] çok seviyorum. Geçen cumartesi orada bütün gün ders çalıştım. Saat dört buçuk[17] eve döndüm.",
+        part1BAnswers: {
+          1: { display: "ım", accepted: ["ım", "adım"] },
+          2: { display: "de", accepted: ["de", "lisede"] },
+          3: { display: "m", accepted: ["m", "annem"] },
+          4: { display: "m", accepted: ["m", "babam"] },
+          5: { display: "miz", accepted: ["miz", "ailemiz"] },
+          6: { display: "'da", accepted: ["da", "ankarada"] },
+          7: { display: "im", accepted: ["im", "kardeşim"] },
+          8: { display: "u", accepted: ["u", "okulu"] },
+          9: { display: "'da", accepted: ["da", "çankayada"] },
+          10: { display: "imiz", accepted: ["imiz", "evimiz"] },
+          11: { display: "a", accepted: ["a", "parka"] },
+          12: { display: "den", accepted: ["den", "imizden", "evden", "evimizden"] },
+          13: { display: "ya", accepted: ["ya", "metroya"] },
+          14: { display: "ten", accepted: ["ten", "dersten"] },
+          15: { display: "ye", accepted: ["ye", "kütüphaneye"] },
+          16: { display: "yi", accepted: ["yi", "kütüphaneyi"] },
+          17: { display: "ta", accepted: ["ta", "buçukta"] }
+        },
+        readingTitle: "HANA",
+        readingPassage: "Benim adım Hana. Japonum. Tokyo’da bir şirkette çalışıyorum. Ben mimarım. Şirketten altı ay izin aldım ve üç ay önce Bursa’ya geldim. Tokyo’da çok iş var, ama benim şirketim şimdi Bursa’da yeni bir proje yapıyor. Benim Türk arkadaşlarım az İngilizce konuşuyorlar. Bazen onlarla konuşmak zor oluyor. Ben onlarla Türkçe konuşmak istiyorum, ama Türkçe bilmiyorum. Bu yüzden hafta içi sabahları Türkçe kursuna gidiyorum. Kurstan sonra ofiste çalışıyorum. Nilüfer’de güzel bir ev kiraladım. Evim metroya, okula, markete ve parka yakın. Bursa’da insanlar çok iyi. Onlar bana her zaman yardım ediyorlar. Bunun için burada hayatım kolay, ama ailemi ve Tokyo’yu çok özledim.",
+        part2A: [
+          { q: "O Japonya’da nerede çalışıyor?", model: "O Tokyo’da bir şirkette çalışıyor." },
+          { q: "O Bursa’ya ne zaman geldi?", model: "O üç ay önce Bursa’ya geldi." },
+          { q: "Neden Türkçe öğrenmek istiyor?", model: "Türk arkadaşlarıyla Türkçe konuşmak istiyor. (Çünkü Türkçe bilmiyor ve bazen onlarla konuşmak zor oluyor.)" },
+          { q: "Onun hayatı burada zor mu? Neden?", model: "Hayır, onun hayatı burada zor değil / kolay; çünkü Bursa’da insanlar çok iyi ve ona her zaman yardım ediyorlar." }
+        ],
+        part2B: [
+          { num: 5, text: "Hana’nın evi metroya yakın.", ans: "D" },
+          { num: 6, text: "Hana hafta sonları Türkçe kursuna gidiyor.", ans: "Y" },
+          { num: 7, text: "Hana Japonya’da doktor.", ans: "Y" },
+          { num: 8, text: "Hana ailesini ve Tokyo’yu çok özledi.", ans: "D" }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE & HELPERS
+    // =========================================================================
+    let currentExam = 1;
+    let lastFocusedInput = null;
+    let timerSeconds = 3600;
+    let timerInterval = null;
+
+    const STORAGE_KEY_PREFIX = "afya101_exam_state_";
+
+    function createEmptyState() {
+      return {
+        student: { name: "", no: "", faculty: "", dept: "" },
+        part1A: {},
+        part1AScore: {},
+        part1B: {},
+        part2A: {},
+        part2AScore: {},
+        part2B: {},
+        graded: false,
+        showKey: false
+      };
+    }
+
+    function loadState(examId) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + examId);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(createEmptyState(), parsed);
+        }
+      } catch (e) {
+        console.warn("localStorage read error", e);
+      }
+      return createEmptyState();
+    }
+
+    function saveState(examId, state) {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFIX + examId, JSON.stringify(state));
+      } catch (e) {
+        console.warn("localStorage write error", e);
+      }
+    }
+
+    let state = loadState(1);
+
+    // Accurate Turkish normalization (İ->i, I->ı, strips apostrophes and extra whitespace)
+    function normalizeTr(str) {
+      return (str || "")
+        .toLocaleLowerCase("tr-TR")
+        .replace(/['’`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showToast(msg, type = "info") {
+      const banner = document.getElementById("toast-banner");
+      banner.className = "no-print mb-4 rounded-xl px-4 py-3 text-sm font-semibold shadow-sm border transition-all";
+      if (type === "success") {
+        banner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      } else if (type === "warning") {
+        banner.classList.add("bg-amber-50", "border-amber-200", "text-amber-800");
+      } else {
+        banner.classList.add("bg-blue-50", "border-blue-200", "text-navy");
+      }
+      banner.textContent = msg;
+      banner.classList.remove("hidden");
+      setTimeout(() => banner.classList.add("hidden"), 4000);
+    }
+
+    // Track last focused input for Turkish keyboard
+    document.addEventListener("focusin", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+        lastFocusedInput = e.target;
+      }
+    });
+
+    function insertChar(ch) {
+      if (!lastFocusedInput) {
+        showToast("اختر أي حقل كتابة أولاً لإضافة الحرف التركي.", "warning");
+        return;
+      }
+      const el = lastFocusedInput;
+      const start = el.selectionStart ?? el.value.length;
+      const end = el.selectionEnd ?? el.value.length;
+      const before = el.value.substring(0, start);
+      const after = el.value.substring(end);
+      el.value = before + ch + after;
+      const newPos = start + ch.length;
+      el.focus();
+      el.setSelectionRange(newPos, newPos);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    // =========================================================================
+    // 3. TIMER
+    // =========================================================================
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      if (timerSeconds <= 300) {
+        box.classList.remove("bg-white/10", "border-white/20");
+        box.classList.add("bg-rose-600/80", "border-rose-300");
+      } else {
+        box.classList.add("bg-white/10", "border-white/20");
+        box.classList.remove("bg-rose-600/80", "border-rose-300");
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-toggle-btn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "تشغيل";
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 3600;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "تشغيل";
+            showToast("انتهى وقت الامتحان (60 دقيقة)! يمكنك الآن الضغط على تصحيح الامتحان.", "warning");
+          }
+        }, 1000);
+        btn.textContent = "إيقاف";
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 3600;
+      document.getElementById("timer-toggle-btn").textContent = "تشغيل";
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // 4. RENDERING
+    // =========================================================================
+    function switchExam(examId) {
+      currentExam = examId;
+      state = loadState(examId);
+
+      const tab1 = document.getElementById("tab-exam1");
+      const tab2 = document.getElementById("tab-exam2");
+      if (examId === 1) {
+        tab1.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-sm";
+        tab2.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white";
+      } else {
+        tab2.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-sm";
+        tab1.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white";
+      }
+
+      closeResetModal();
+      renderExam();
+    }
+
+    function toggleCheatSheet() {
+      document.getElementById("cheat-sheet").classList.toggle("hidden");
+    }
+
+    function saveStudentInfo() {
+      state.student = {
+        name: document.getElementById("student-name").value,
+        no: document.getElementById("student-no").value,
+        faculty: document.getElementById("student-faculty").value,
+        dept: document.getElementById("student-dept").value
+      };
+      saveState(currentExam, state);
+    }
+
+    function renderExam() {
+      const data = EXAMS[currentExam];
+
+      // Student info
+      document.getElementById("student-name").value = state.student.name || "";
+      document.getElementById("student-no").value = state.student.no || "";
+      document.getElementById("student-faculty").value = state.student.faculty || "";
+      document.getElementById("student-dept").value = state.student.dept || "";
+
+      // Header subtitle
+      document.getElementById("exam-header-subtitle").textContent = data.subtitle;
+
+      // Render Part 1A
+      const p1a = document.getElementById("part-1a-container");
+      p1a.innerHTML = "";
+      data.part1A.forEach((item, idx) => {
+        const val = state.part1A[idx] || "";
+        const selfScore = state.part1AScore[idx];
+        const showModel = state.graded || state.showKey;
+
+        const row = document.createElement("div");
+        row.className = "bg-slate-50/60 border border-slate-200 rounded-xl p-3.5";
+        row.innerHTML = `
+          <div class="flex items-start gap-2.5 mb-2">
+            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-navy/10 text-navy text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+            <p class="text-sm sm:text-[15px] font-semibold text-slate-900">${item.q}</p>
+          </div>
+          <input
+            type="text"
+            value="${val.replace(/"/g, "&quot;")}"
+            oninput="updatePart1A(${idx}, this.value)"
+            placeholder="Cevabınızı buraya yazınız..."
+            class="w-full border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 rounded-lg px-3 py-2 text-sm bg-white outline-none transition"
+          />
+          <div class="mt-2.5 ${showModel ? "" : "hidden"} rounded-lg bg-emerald-50/80 border border-emerald-200 p-3 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-emerald-800">Model Cevap:</span>
+                <span class="text-slate-800 font-medium">${item.model}</span>
+                ${item.note ? `<p class="rtl-note text-[11px] text-slate-600 mt-1">💡 ${item.note}</p>` : ""}
+              </div>
+              <div class="no-print rtl-note flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-amber-800 ml-1">تقييمك:</span>
+                ${[0, 1.5, 3].map(pts => `
+                  <button
+                    type="button"
+                    onclick="setSelfScore('1A', ${idx}, ${pts})"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${selfScore === pts ? 'bg-navy text-white border-navy' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
+                  >${pts}</button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+        p1a.appendChild(row);
+      });
+
+      // Render Part 1B (inline blanks)
+      const p1b = document.getElementById("part-1b-container");
+      let html1B = data.part1BText.replace(/\[(\d+)\]/g, (_, numStr) => {
+        const num = Number(numStr);
+        const val = state.part1B[num] || "";
+        const ansObj = data.part1BAnswers[num];
+        let statusClass = "";
+        let badgeHtml = "";
+
+        if (state.graded) {
+          const userNorm = normalizeTr(val);
+          const isCorrect = userNorm !== "" && ansObj.accepted.some(a => normalizeTr(a) === userNorm);
+          statusClass = isCorrect ? "blank-correct" : "blank-wrong";
+          if (!isCorrect) {
+            badgeHtml = `<span class="no-print inline-block mx-0.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-sans text-xs font-bold border border-emerald-300">✓ ${ansObj.display}</span>`;
+          }
+        } else if (state.showKey) {
+          badgeHtml = `<span class="no-print inline-block mx-0.5 px-1.5 py-0.5 rounded bg-blue-100 text-navy font-sans text-xs font-bold border border-blue-200">${ansObj.display}</span>`;
+        }
+
+        return `<span class="inline-flex items-baseline gap-0.5 whitespace-nowrap">
+          <sup class="font-sans text-[10px] font-bold text-navy/70">(${num})</sup>
+          <input
+            type="text"
+            value="${val.replace(/"/g, "&quot;")}"
+            oninput="updatePart1B(${num}, this.value)"
+            placeholder="..."
+            class="blank-input ${statusClass} w-16 sm:w-20 text-center text-sm font-semibold px-1 py-0.5 rounded-t"
+          />
+          ${badgeHtml}
+        </span>`;
+      });
+      p1b.innerHTML = html1B;
+
+      // Render Reading Passage
+      document.getElementById("reading-title").textContent = data.readingTitle;
+      document.getElementById("reading-passage").textContent = data.readingPassage;
+
+      // Render Part 2A
+      const p2a = document.getElementById("part-2a-container");
+      p2a.innerHTML = "";
+      data.part2A.forEach((item, idx) => {
+        const val = state.part2A[idx] || "";
+        const selfScore = state.part2AScore[idx];
+        const showModel = state.graded || state.showKey;
+
+        const row = document.createElement("div");
+        row.className = "bg-slate-50/60 border border-slate-200 rounded-xl p-3.5";
+        row.innerHTML = `
+          <div class="flex items-start gap-2.5 mb-2">
+            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-navy/10 text-navy text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+            <p class="text-sm sm:text-[15px] font-semibold text-slate-900">${item.q}</p>
+          </div>
+          <input
+            type="text"
+            value="${val.replace(/"/g, "&quot;")}"
+            oninput="updatePart2A(${idx}, this.value)"
+            placeholder="Cevabınızı buraya yazınız..."
+            class="w-full border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 rounded-lg px-3 py-2 text-sm bg-white outline-none transition"
+          />
+          <div class="mt-2.5 ${showModel ? "" : "hidden"} rounded-lg bg-emerald-50/80 border border-emerald-200 p-3 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-emerald-800">Model Cevap:</span>
+                <span class="text-slate-800 font-medium">${item.model}</span>
+              </div>
+              <div class="no-print rtl-note flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-amber-800 ml-1">تقييمك:</span>
+                ${[0, 1.5, 3].map(pts => `
+                  <button
+                    type="button"
+                    onclick="setSelfScore('2A', ${idx}, ${pts})"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${selfScore === pts ? 'bg-navy text-white border-navy' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
+                  >${pts}</button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+        p2a.appendChild(row);
+      });
+
+      // Render Part 2B (T/F)
+      const p2b = document.getElementById("part-2b-container");
+      p2b.innerHTML = "";
+      data.part2B.forEach((item, idx) => {
+        const chosen = state.part2B[idx];
+        const isCorrect = state.graded && chosen === item.ans;
+        const isWrong = state.graded && chosen !== item.ans;
+
+        let rowBorder = "border-slate-200 bg-slate-50/60";
+        if (isCorrect) rowBorder = "border-emerald-300 bg-emerald-50/70";
+        if (isWrong) rowBorder = "border-rose-300 bg-rose-50/70";
+
+        const row = document.createElement("div");
+        row.className = `flex flex-wrap items-center justify-between gap-3 border rounded-xl px-4 py-3 ${rowBorder}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 text-sm sm:text-[15px] font-medium text-slate-900">
+            <span class="font-bold text-navy">${item.num}.</span>
+            <span>${item.text}</span>
+            ${(state.graded || state.showKey) ? `<span class="text-xs font-bold px-2 py-0.5 rounded ${isWrong ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-blue-100 text-navy border border-blue-200'}">✓ ${item.ans === 'D' ? 'Doğru' : 'Yanlış'}</span>` : ""}
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="selectTF(${idx}, 'D')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === 'D' ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
+            >D (Doğru)</button>
+            <button
+              type="button"
+              onclick="selectTF(${idx}, 'Y')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === 'Y' ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
+            >Y (Yanlış)</button>
+          </div>
+        `;
+        p2b.appendChild(row);
+      });
+
+      // Toggle Answer Key button text
+      document.getElementById("toggle-key-btn").textContent = state.showKey
+        ? "إخفاء نموذج الإجابة"
+        : "إظهار نموذج الإجابة الكامل";
+
+      updateScoresUI();
+    }
+
+    // =========================================================================
+    // 5. INPUT HANDLERS & GRADING
+    // =========================================================================
+    function updatePart1A(idx, val) {
+      state.part1A[idx] = val;
+      saveState(currentExam, state);
+    }
+
+    function updatePart1B(num, val) {
+      state.part1B[num] = val;
+      saveState(currentExam, state);
+    }
+
+    function updatePart2A(idx, val) {
+      state.part2A[idx] = val;
+      saveState(currentExam, state);
+    }
+
+    function selectTF(idx, val) {
+      state.part2B[idx] = val;
+      saveState(currentExam, state);
+      renderExam();
+    }
+
+    function setSelfScore(section, idx, pts) {
+      if (section === "1A") {
+        state.part1AScore[idx] = pts;
+      } else {
+        state.part2AScore[idx] = pts;
+      }
+      saveState(currentExam, state);
+      renderExam();
+    }
+
+    function gradeExam() {
+      const data = EXAMS[currentExam];
+      state.graded = true;
+
+      // Auto pre-score deterministic time questions in Part 1A
+      data.part1A.forEach((item, idx) => {
+        if (item.hint && state.part1AScore[idx] === undefined) {
+          const userNorm = normalizeTr(state.part1A[idx]);
+          const matched = item.hint.some(h => userNorm.includes(normalizeTr(h)));
+          state.part1AScore[idx] = matched ? 3 : 0;
+        }
+      });
+
+      saveState(currentExam, state);
+      renderExam();
+      showToast("تم تصحيح الأسئلة التلقائية وعرض نماذج الإجابة! قيّم إجاباتك المقالية لإكمال درجتك من 80.", "success");
+      document.getElementById("results-dashboard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function toggleAnswerKey() {
+      state.showKey = !state.showKey;
+      saveState(currentExam, state);
+      renderExam();
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+
+    function confirmResetExam() {
+      state = createEmptyState();
+      saveState(currentExam, state);
+      closeResetModal();
+      renderExam();
+      showToast("تم مسح إجابات هذا النموذج. يمكنك البدء من جديد!", "info");
+    }
+
+    function updateScoresUI() {
+      const data = EXAMS[currentExam];
+
+      // 1A (30)
+      let score1A = 0;
+      data.part1A.forEach((_, idx) => {
+        score1A += Number(state.part1AScore[idx] || 0);
+      });
+
+      // 1B (34)
+      let score1B = 0;
+      Object.keys(data.part1BAnswers).forEach(num => {
+        const userNorm = normalizeTr(state.part1B[num]);
+        const ansObj = data.part1BAnswers[num];
+        if (userNorm !== "" && ansObj.accepted.some(a => normalizeTr(a) === userNorm)) {
+          score1B += 2;
+        }
+      });
+
+      // 2A (12)
+      let score2A = 0;
+      data.part2A.forEach((_, idx) => {
+        score2A += Number(state.part2AScore[idx] || 0);
+      });
+
+      // 2B (4)
+      let score2B = 0;
+      data.part2B.forEach((item, idx) => {
+        if (state.part2B[idx] === item.ans) score2B += 1;
+      });
+
+      const total = score1A + score1B + score2A + score2B;
+      const pct = Math.round((total / 80) * 100);
+
+      document.getElementById("header-score").textContent = state.graded ? total : "--";
+
+      const dash = document.getElementById("results-dashboard");
+      if (state.graded) {
+        dash.classList.remove("hidden");
+        document.getElementById("score-1a").textContent = score1A;
+        document.getElementById("score-1b").textContent = score1B;
+        document.getElementById("score-2a").textContent = score2A;
+        document.getElementById("score-2b").textContent = score2B;
+        document.getElementById("total-score-num").textContent = total;
+        document.getElementById("total-score-pct").textContent = `${pct}%`;
+        document.getElementById("total-score-bar").style.width = `${pct}%`;
+
+        const badge = document.getElementById("performance-badge");
+        if (pct >= 85) {
+          badge.textContent = "ممتاز! (Mükemmel)";
+          badge.className = "inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-emerald-600 text-white";
+        } else if (pct >= 65) {
+          badge.textContent = "جيد جداً! (Çok İyi)";
+          badge.className = "inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-navy text-white";
+        } else {
+          badge.textContent = "يحتاج مراجعة بسيطة (Tekrar Etmelisin)";
+          badge.className = "inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2 bg-amber-600 text-white";
+        }
+      } else {
+        dash.classList.add("hidden");
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateTimerDisplay();
+      renderExam();
+    });
+  </script>
+</body>
+</html>
